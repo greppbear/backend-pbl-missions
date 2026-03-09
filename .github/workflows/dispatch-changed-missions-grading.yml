@@ -17,8 +17,36 @@ jobs:
       - name: Dispatch grading events for changed missions
         uses: actions/github-script@v7
         with:
-          github-token: ${{ secrets.GRADING_REPO_DISPATCH_TOKEN }}
+          github-token: ${{ secrets.GRADING_REPO_DISPATCH_TOKEN || github.token }}
           script: |
+            if (!'${{ secrets.GRADING_REPO_DISPATCH_TOKEN }}') {
+              core.warning('GRADING_REPO_DISPATCH_TOKEN is not set. Falling back to GITHUB_TOKEN.');
+              core.warning('If grading repository is private or cross-repo dispatch is denied, set GRADING_REPO_DISPATCH_TOKEN.');
+            }
+
+            const currentRepo = `${context.repo.owner}/${context.repo.repo}`;
+            const sourceRepo = '${{ vars.SOURCE_REPO_FULL_NAME }}';
+            if (sourceRepo && currentRepo.toLowerCase() === sourceRepo.toLowerCase()) {
+              core.setFailed(`This workflow is blocked on source repository: ${currentRepo}. Run grading from student repositories only.`);
+              return;
+            }
+
+            const allowedOwnerRegexRaw = '${{ vars.ALLOWED_STUDENT_OWNER_REGEX }}';
+            if (allowedOwnerRegexRaw) {
+              let re;
+              try {
+                re = new RegExp(allowedOwnerRegexRaw);
+              } catch (e) {
+                core.setFailed(`Invalid ALLOWED_STUDENT_OWNER_REGEX: ${allowedOwnerRegexRaw}`);
+                return;
+              }
+
+              if (!re.test(context.repo.owner)) {
+                core.setFailed(`Repository owner '${context.repo.owner}' is not allowed by ALLOWED_STUDENT_OWNER_REGEX.`);
+                return;
+              }
+            }
+
             const target = '${{ vars.GRADING_REPO_FULL_NAME }}' || `${context.repo.owner}/pbl-grading-system`;
             if (!target || !target.includes('/')) {
               core.setFailed('Invalid grading repository. Set GRADING_REPO_FULL_NAME or use owner/pbl-grading-system convention.');
@@ -27,6 +55,11 @@ jobs:
 
             const [owner, repo] = target.split('/');
             const pr = context.payload.pull_request;
+
+            if (pr.head.repo.full_name !== currentRepo) {
+              core.setFailed(`Only same-repository PRs are allowed for grading dispatch. base=${currentRepo}, head=${pr.head.repo.full_name}`);
+              return;
+            }
 
             const files = await github.paginate(github.rest.pulls.listFiles, {
               owner: context.repo.owner,
