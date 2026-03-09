@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="starter.MemberApiStarterPublicTest" tests="2" skipped="0" failures="0" errors="0" timestamp="2026-03-06T16:49:58" hostname="0648c5af58ad" time="0.802">
+  <properties/>
+  <testcase name="signupRejectsInvalidEmail()" classname="starter.MemberApiStarterPublicTest" time="0.773"/>
+  <testcase name="duplicateEmailReturnsConflict()" classname="starter.MemberApiStarterPublicTest" time="0.027"/>
+  <system-out><![CDATA[
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+
+ :: Spring Boot ::                (v3.3.5)
+
+2026-03-06T16:49:57.414Z  INFO 347 --- [    Test worker] starter.MemberApiStarterPublicTest       : Starting MemberApiStarterPublicTest using Java 17.0.13 with PID 347 (started by root in /work)
+2026-03-06T16:49:57.418Z  INFO 347 --- [    Test worker] starter.MemberApiStarterPublicTest       : No active profile set, falling back to 1 default profile: "default"
+2026-03-06T16:49:58.488Z  INFO 347 --- [    Test worker] o.s.b.t.m.w.SpringBootMockServletContext : Initializing Spring TestDispatcherServlet ''
+2026-03-06T16:49:58.488Z  INFO 347 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Initializing Servlet ''
+2026-03-06T16:49:58.491Z  INFO 347 --- [    Test worker] o.s.t.web.servlet.TestDispatcherServlet  : Completed initialization in 2 ms
+2026-03-06T16:49:58.521Z  INFO 347 --- [    Test worker] starter.MemberApiStarterPublicTest       : Started MemberApiStarterPublicTest in 1.321 seconds (process running for 2.169)
+]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

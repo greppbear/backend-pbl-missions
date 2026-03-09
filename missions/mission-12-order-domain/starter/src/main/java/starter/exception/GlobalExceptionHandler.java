@@ -1,0 +1,20 @@
+package starter.exception;
+
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.ExceptionHandler;
+import org.springframework.web.bind.annotation.RestControllerAdvice;
+
+import java.time.Instant;
+import java.util.Map;
+
+@RestControllerAdvice
+public class GlobalExceptionHandler {
+    @ExceptionHandler(ApiException.class)
+    public ResponseEntity<?> handleApiException(ApiException ex) {
+        return ResponseEntity.status(ex.status())
+                .body(Map.of(
+                        "code", ex.code(),
+                        "message", ex.getMessage(),
+                        "timestamp", Instant.now().toString()));
+    }
+}

@@ -1,0 +1,23 @@
+services:
+  db:
+    image: mysql:8.4.2
+    container_name: mission10-db
+    environment:
+      MYSQL_DATABASE: ${DB_NAME:-mission10}
+      MYSQL_USER: ${DB_USER:-mission}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-mission1234}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root1234}
+      TZ: Asia/Seoul
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${DB_ROOT_PASSWORD:-root1234}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:mysql://db:3306/${DB_NAME:-mission10}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Seoul
+      SPRING_DATASOURCE_DRIVER_CLASS_NAME: com.mysql.cj.jdbc.Driver
