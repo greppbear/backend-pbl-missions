@@ -2,6 +2,8 @@
 
 이 문서는 `devcos-pbl` 조직 안에서 `backend-pbl-missions`를 fork하여 과제를 진행하는 학생을 위한 GitHub 초기 설정 안내입니다.
 
+이 가이드는 **본인 fork 저장소를 private으로 사용**하는 것을 기준으로 작성되었습니다.
+
 중요:
 - PR은 반드시 **학생 본인 저장소 안에서** 열어야 합니다.
 - 즉, `feature 브랜치 -> 내 저장소 main` 형태여야 합니다.
@@ -14,14 +16,21 @@
 3. fork한 저장소를 `private`로 전환합니다.
 4. 로컬에서 본인 fork 저장소를 clone합니다.
 
-## 2) GitHub Actions를 활성화합니다
+## 2) GitHub Actions를 허용합니다
 
-학생 저장소에서 아래를 확인합니다.
+private fork 저장소는 GitHub Actions가 바로 동작하지 않을 수 있습니다.
+
+학생 저장소에서 아래 순서로 확인하세요.
 
 1. `Settings`
 2. `Actions`
 3. `General`
-4. GitHub Actions 사용이 막혀 있다면 허용합니다.
+4. `Actions permissions`에서 GitHub Actions 사용이 가능하도록 설정합니다.
+5. 필요한 경우 workflow 실행을 허용합니다.
+
+체크:
+- 저장소의 `Actions` 탭이 보이는지 확인합니다.
+- PR 생성 후 workflow가 실행되지 않는다면 가장 먼저 이 설정을 다시 확인합니다.
 
 ## 3) Repository Secret를 추가합니다
 
@@ -41,6 +50,7 @@
 주의:
 - 이 값은 직접 임의로 만들면 안 됩니다.
 - 반드시 강사/운영 매니저가 안내한 값을 사용해야 합니다.
+- 값 입력 후 `Add secret`을 눌러 저장합니다.
 
 ## 4) Repository Variable를 추가합니다
 
@@ -56,6 +66,7 @@
 
 - 이름: `GRADING_REPO_FULL_NAME`
 - 값: `devcos-pbl/pbl-grading-system`
+- 저장 후 `Add variable`을 누릅니다.
 
 아래 값도 함께 추가합니다.
 
@@ -64,6 +75,15 @@
 
 - 이름: `ALLOWED_STUDENT_OWNER_REGEX`
 - 값: `^devcos-pbl$`
+
+최종적으로 아래 1개의 secret과 3개의 variable이 있어야 합니다.
+
+- Secret
+  - `GRADING_REPO_DISPATCH_TOKEN`
+- Variables
+  - `GRADING_REPO_FULL_NAME`
+  - `SOURCE_REPO_FULL_NAME`
+  - `ALLOWED_STUDENT_OWNER_REGEX`
 
 ## 5) 과제 진행 방법
 
@@ -94,10 +114,17 @@ PR을 생성하거나, PR 브랜치에 새 commit을 push하면 채점이 다시
 - 학생 저장소에서 Actions가 비활성화된 경우가 많습니다.
 - PR 대상 브랜치가 `main`인지 확인하세요.
 - 같은 저장소 내부 PR인지 확인하세요.
+- `Settings > Actions > General`에서 Actions 허용 설정을 다시 확인하세요.
 
 ## `Input required and not supplied: github-token`
 
 - `GRADING_REPO_DISPATCH_TOKEN`이 없거나 잘못 설정된 경우입니다.
+
+## dispatch workflow는 돌았는데 채점이 진행되지 않는 경우
+
+- `GRADING_REPO_FULL_NAME` 값이 정확한지 확인하세요.
+- `SOURCE_REPO_FULL_NAME` 값이 `devcos-pbl/backend-pbl-missions`인지 확인하세요.
+- `ALLOWED_STUDENT_OWNER_REGEX` 값이 `^devcos-pbl$`인지 확인하세요.
 
 ## PR comment가 안 달리는 경우
 

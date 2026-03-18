@@ -29,10 +29,25 @@
 4. GitHub에 코드를 제출합니다.
 5. 자동 채점 및 피드백을 확인합니다.
 
-Docker가 익숙하지 않다면 아래 가이드를 먼저 확인하세요.
+## 시작 순서
 
-- `DOCKER_GUIDE.md`
+학생은 아래 순서로 문서를 확인하는 것을 권장합니다.
+
+1. `README.md`
+   - 저장소 전체 구조와 진행 방식을 먼저 확인합니다.
+2. `GITHUB_SETUP_GUIDE.md`
+   - private fork 저장소에서 GitHub Actions 허용, secret, variable 설정을 먼저 완료합니다.
+3. `DOCKER_GUIDE.md`
+   - Docker 설치 및 실행 방법이 익숙하지 않다면 먼저 확인합니다.
+4. 각 미션 폴더의 `README.md`
+   - 해당 미션의 목표와 실행 방법을 확인합니다.
+5. 각 미션의 `PROBLEM.md`, `REQUIREMENTS.md`, `TEST_SPEC.md`
+   - 문제 상황, 요구사항, 테스트 관점을 순서대로 읽고 구현합니다.
+
+초기 설정 문서:
+
 - `GITHUB_SETUP_GUIDE.md`
+- `DOCKER_GUIDE.md`
 
 ---
 
@@ -80,24 +95,29 @@ missions
 
 ---
 
-# 평가 방식
+# 채점 방식
 
-미션 평가는 다음 기준으로 진행됩니다.
+현재 이 저장소의 기본 채점 기준은 **public test / hidden test 통과 여부**입니다.
 
-| 항목     | 비율  |
-| ------ | --- |
-| 기능 구현  | 70% |
-| 코드 품질  | 20% |
-| 테스트 코드 | 10% |
+자동 채점은 각 미션의 다음 테스트를 기준으로 동작합니다.
 
-자동 채점 기준은 미션마다 다를 수 있습니다.
+- public test
+  → 학생이 로컬에서 직접 실행할 수 있는 공개 테스트
+- hidden test
+  → 채점 시에만 실행되는 비공개 테스트
 
-평가 운영 문서:
+기본 원칙:
+- public test와 hidden test를 모두 통과하면 `PASS`
+- 일부 테스트가 실패하거나 테스트 실행이 깨지면 `FAIL`
+
+현재 자동 채점만으로는 코드 품질이나 설계 완성도를 점수화하지 않습니다.
+
+채점 관련 문서:
 
 * `EVALUATION_RUBRIC.md`
-  → 70/20/10 점수 기준 상세 루브릭
-* `TUTOR_REVIEW_TEMPLATE.md`
-  → 강사/튜터 리뷰 코멘트 템플릿
+  → public test / hidden test 기반 자동 채점 기준
+* `CODE_REVIEW_TEMPLATE.md`
+  → 필요 시 사용하는 코드 피드백 템플릿
 * `.github/pull_request_template.md`
   → 학생 PR 자기점검 템플릿
 
@@ -146,8 +166,8 @@ SPRING_BACKEND_PBL_CURRICULUM_15.md
 | mission-13-auth-jwt | 인증/인가 | JWT 로그인과 인증이 필요한 API 보호를 구현한다. |
 | mission-14-inventory-transaction | 트랜잭션 | 재고 감소 주문 처리의 원자성과 롤백을 보장한다. |
 | mission-15-course-enrollment | 동시성 제어 | 수강신청 정원 제한과 중복 신청 방지를 동시성 환경에서 보장한다. |
-| mission-cache | 캐시 | 상품 조회에 Spring Cache를 적용해 저장소 접근을 최소화한다. |
-| mission-event-async | 이벤트/비동기 | Spring Event와 @Async로 주문 알림/로그를 비동기 처리한다. |
+| mission-16-cache | 캐시 | 상품 조회에 Spring Cache를 적용해 저장소 접근을 최소화한다. |
+| mission-17-event-async | 이벤트/비동기 | Spring Event와 @Async로 주문 알림/로그를 비동기 처리한다. |
 
 ---
 
@@ -159,5 +179,4 @@ SPRING_BACKEND_PBL_CURRICULUM_15.md
 | Stage 2 (객체지향 설계) | mission-04 ~ mission-06 | Beginner ~ Intermediate |
 | Stage 3 (Spring 입문) | mission-07 ~ mission-09 | Intermediate |
 | Stage 4 (DB/영속성) | mission-10 ~ mission-12 | Intermediate |
-| Stage 5 (인증/트랜잭션/동시성) | mission-13 ~ mission-15 | Intermediate ~ Advanced |
-| 추가 미션 (캐시/이벤트) | mission-cache, mission-event-async | Intermediate ~ Advanced |
+| Stage 5 (인증/트랜잭션/동시성) | mission-13 ~ mission-17 | Intermediate ~ Advanced |
