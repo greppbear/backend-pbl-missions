@@ -1,0 +1,3 @@
+{
+  "nullPolicyShouldThrowIllegalArgumentException": "할인 정책 입력이 null이면 IllegalArgumentException을 던져야 합니다."
+}

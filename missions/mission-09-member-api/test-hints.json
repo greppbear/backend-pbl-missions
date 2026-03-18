@@ -1,0 +1,4 @@
+{
+  "signupRejectsInvalidEmail": "회원가입 시 이메일 형식이 잘못되면 400 Bad Request를 반환해야 합니다.",
+  "duplicateEmailReturnsConflict": "이미 가입된 이메일로 다시 가입하면 409 Conflict를 반환해야 합니다."
+}

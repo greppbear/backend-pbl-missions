@@ -1,0 +1,4 @@
+{
+  "invalidStockReturnsBadRequest": "재고 수량이 음수이거나 잘못된 값이면 400 Bad Request를 반환해야 합니다.",
+  "outOfStockReturnsConflict": "재고보다 많은 수량을 차감하려 하면 409 Conflict를 반환해야 합니다."
+}

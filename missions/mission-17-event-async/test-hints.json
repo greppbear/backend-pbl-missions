@@ -1,0 +1,8 @@
+{
+  "invalidOrderReturnsBadRequest": "주문 생성 요청이 잘못되면 400 Bad Request를 반환해야 합니다.",
+  "createOrderReturnsFast_listenersRunAsync": "주문 생성 응답은 빠르게 반환하고, 후속 리스너 처리는 비동기로 수행되어야 합니다.",
+  "asyncNotificationIsCreatedAfterDelay": "주문 이벤트 이후 알림 데이터가 비동기로 생성되어야 합니다.",
+  "asyncAuditLogIsCreatedAfterDelay": "주문 이벤트 이후 감사 로그가 비동기로 생성되어야 합니다.",
+  "getOrderReturnsOrder": "주문 조회 API는 생성된 주문 데이터를 정상 반환해야 합니다.",
+  "getNonExistentOrderReturns404": "존재하지 않는 주문 조회 시 404 Not Found를 반환해야 합니다."
+}

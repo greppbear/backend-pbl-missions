@@ -1,0 +1,7 @@
+{
+  "invalidPriceReturnsBadRequest": "상품 가격이 잘못된 값이면 400 Bad Request를 반환해야 합니다.",
+  "createProductReturnsCreated": "상품 생성 API는 정상 입력에 대해 201 Created를 반환해야 합니다.",
+  "firstGetIsSlow_secondGetIsFast_cacheHit": "첫 조회 후 같은 데이터 재조회 시 캐시를 사용해 더 빠르게 응답해야 합니다.",
+  "updateEvictsCache_nextGetIsSlowAgain": "수정 시 기존 캐시를 무효화해서 다음 조회가 다시 원본 경로를 타도록 해야 합니다.",
+  "deleteEvictsCacheAndReturnsNotFound": "삭제 시 캐시도 함께 비우고, 이후 조회는 404 Not Found를 반환해야 합니다."
+}

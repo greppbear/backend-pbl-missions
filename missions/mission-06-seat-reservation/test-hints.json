@@ -1,0 +1,3 @@
+{
+  "addSeatShouldValidateInput": "좌석 추가 시 행/열 번호나 좌석 식별값 등 입력값을 먼저 검증해야 합니다."
+}

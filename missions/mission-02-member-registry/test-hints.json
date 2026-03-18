@@ -1,0 +1,6 @@
+{
+  "register_assignsIncrementalId": "회원 등록 순서에 따라 ID가 1씩 증가하도록 관리해야 합니다.",
+  "register_duplicateEmail_throwsIllegalStateException": "이미 등록된 이메일은 허용하지 말고 IllegalStateException을 던져야 합니다.",
+  "count_reflectsCurrentMembers": "count()는 현재 등록된 회원 수를 정확히 반환해야 합니다.",
+  "nullInput_throwsIllegalArgumentException": "null 입력은 IllegalArgumentException으로 방어해야 합니다."
+}

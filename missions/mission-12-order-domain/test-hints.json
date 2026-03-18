@@ -1,0 +1,4 @@
+{
+  "createOrderWithMissingItemsReturnsBadRequest": "주문 생성 시 상품 항목이 비어 있으면 400 Bad Request를 반환해야 합니다.",
+  "createProductAndOrderWorks": "상품 생성 후 그 상품으로 주문을 생성하는 기본 흐름이 정상 동작해야 합니다."
+}

@@ -1,0 +1,11 @@
+{
+  "normalizeSpaces_basicCase": "앞뒤 공백 제거만으로는 부족합니다. 내부의 연속 공백(space/tab/newline)을 하나의 공백으로 정규화해야 합니다.",
+  "normalizeSpaces_nullShouldThrowIllegalArgumentException": "null 입력은 IllegalArgumentException을 던져야 합니다.",
+  "reverse_basicCase": "문자열을 정확히 뒤집어야 합니다.",
+  "reverse_nullShouldThrowIllegalArgumentException": "null 입력은 IllegalArgumentException을 던져야 합니다.",
+  "isPalindrome_ignoreCaseAndWhitespace": "회문 판별 시 대소문자와 공백을 무시해야 합니다.",
+  "isPalindrome_nullShouldThrowIllegalArgumentException": "null 입력은 IllegalArgumentException을 던져야 합니다.",
+  "countWords_basicCase": "단어 수 계산 시 여러 개의 space/tab/newline 구분자를 정확히 처리해야 합니다.",
+  "countWords_blankStringShouldBeZero": "공백만 있는 문자열은 단어 수 0으로 처리해야 합니다.",
+  "countWords_nullShouldThrowIllegalArgumentException": "null 입력은 IllegalArgumentException을 던져야 합니다."
+}
