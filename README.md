@@ -55,7 +55,9 @@ missions
  ├ mission-12-order-domain
  ├ mission-13-auth-jwt
  ├ mission-14-inventory-transaction
- └ mission-15-course-enrollment
+ ├ mission-15-course-enrollment
+ ├ mission-cache
+ └ mission-event-async
 ```
 
 각 미션은 다음 문서로 구성됩니다.
@@ -143,6 +145,8 @@ SPRING_BACKEND_PBL_CURRICULUM_15.md
 | mission-13-auth-jwt | 인증/인가 | JWT 로그인과 인증이 필요한 API 보호를 구현한다. |
 | mission-14-inventory-transaction | 트랜잭션 | 재고 감소 주문 처리의 원자성과 롤백을 보장한다. |
 | mission-15-course-enrollment | 동시성 제어 | 수강신청 정원 제한과 중복 신청 방지를 동시성 환경에서 보장한다. |
+| mission-cache | 캐시 | 상품 조회에 Spring Cache를 적용해 저장소 접근을 최소화한다. |
+| mission-event-async | 이벤트/비동기 | Spring Event와 @Async로 주문 알림/로그를 비동기 처리한다. |
 
 ---
 
@@ -155,3 +159,4 @@ SPRING_BACKEND_PBL_CURRICULUM_15.md
 | Stage 3 (Spring 입문) | mission-07 ~ mission-09 | Intermediate |
 | Stage 4 (DB/영속성) | mission-10 ~ mission-12 | Intermediate |
 | Stage 5 (인증/트랜잭션/동시성) | mission-13 ~ mission-15 | Intermediate ~ Advanced |
+| 추가 미션 (캐시/이벤트) | mission-cache, mission-event-async | Intermediate ~ Advanced |
