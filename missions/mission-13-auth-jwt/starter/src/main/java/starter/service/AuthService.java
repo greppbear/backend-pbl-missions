@@ -44,9 +44,10 @@ public class AuthService {
             return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("code", "UNAUTHORIZED"));
         }
 
-        String tokenRaw = user.id() + ":" + user.email() + ":" + Instant.now().plusSeconds(3600);
+        long expiresIn = 3600L;
+        String tokenRaw = user.id() + ":" + user.email() + ":" + Instant.now().plusSeconds(expiresIn);
         String token = Base64.getEncoder().encodeToString(tokenRaw.getBytes(StandardCharsets.UTF_8));
-        return ResponseEntity.ok(Map.of("accessToken", token, "tokenType", "Bearer"));
+        return ResponseEntity.ok(Map.of("accessToken", token, "tokenType", "Bearer", "expiresIn", expiresIn));
     }
 
     public ResponseEntity<?> me(String authHeader) {
