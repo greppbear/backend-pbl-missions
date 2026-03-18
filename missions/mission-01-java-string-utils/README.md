@@ -19,6 +19,11 @@ Spring 없이 순수 Java만 사용하며, 요구사항 기반으로 메서드 �
 * TEST_SPEC.md -> 자동 채점 기준(공개/숨김 테스트 범위)
 * starter/ -> 시작용 Gradle 템플릿 및 공개 테스트 예시
 
+## 실행 환경
+
+학생 로컬 실행과 자동 채점은 동일한 Docker 기반 Java 17 / Gradle 8.10.2 환경을 기준으로 합니다.
+실행은 `Dockerfile`과 `run-in-docker.sh`를 기준으로 맞추며, 세부 사용법은 `starter/README.md`를 참고하세요.
+
 ## 선수 지식
 
 * Java 기초 문법
