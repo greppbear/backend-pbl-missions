@@ -22,15 +22,19 @@ private fork 저장소는 GitHub Actions가 바로 동작하지 않을 수 있�
 
 학생 저장소에서 아래 순서로 확인하세요.
 
+1. `Actions` 탭으로 이동
+2. `I understand my workflows, go ahead and enable them` 클릭
+
+체크:
+- 저장소의 `Actions` 탭이 보이는지 확인합니다.
+- PR 생성 후 workflow가 실행되지 않는다면 가장 먼저 이 설정을 다시 확인합니다.
+
 1. `Settings`
 2. `Actions`
 3. `General`
 4. `Actions permissions`에서 GitHub Actions 사용이 가능하도록 설정합니다.
 5. 필요한 경우 workflow 실행을 허용합니다.
 
-체크:
-- 저장소의 `Actions` 탭이 보이는지 확인합니다.
-- PR 생성 후 workflow가 실행되지 않는다면 가장 먼저 이 설정을 다시 확인합니다.
 
 ## 3) Repository Secret를 추가합니다
 
