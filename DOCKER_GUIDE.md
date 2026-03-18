@@ -65,3 +65,21 @@ docker compose version
 
 특히 mission-10은 DB 컨테이너를 쓰므로 `starter/README.md`의 Docker 절차를 반드시 따라야 합니다.
 
+## 6) Mission 01 실행 예시
+
+`mission-01-java-string-utils`는 학생 로컬 실행과 채점 환경을 맞추기 위해 Docker 실행 스크립트를 제공합니다.
+
+`starter/` 폴더로 이동한 뒤 아래처럼 실행합니다.
+
+```bash
+cd missions/mission-01-java-string-utils/starter
+../run-in-docker.sh
+```
+
+이 명령은 다음을 자동으로 수행합니다.
+
+- 미션 폴더의 `Dockerfile`로 테스트용 이미지를 생성
+- 현재 `starter/` 폴더를 컨테이너에 마운트
+- 컨테이너 내부에서 `gradle test` 실행
+
+즉, 학생이 로컬에서 보는 테스트 실행 환경과 자동 채점 환경을 최대한 동일하게 맞추는 방식입니다.
