@@ -60,12 +60,47 @@ docker compose version
 ## 5) 이 저장소에서의 사용 방법
 
 1. 먼저 각 미션의 `starter/README.md`를 읽습니다.
-2. 해당 미션 실행 명령(`gradle test`, `make up`, `make test` 등)을 그대로 사용합니다.
-3. 미션별 `CHECKLIST.md`로 PR 전 점검을 수행합니다.
+2. 대부분의 미션은 `starter/` 디렉토리에서 `../run-in-docker.sh`를 먼저 실행합니다.
+3. Spring 미션은 필요하면 `../run-in-docker.sh test`, `../run-in-docker.sh bootRun`을 사용합니다.
+4. mission-10은 DB 컨테이너가 함께 필요하므로 `starter/README.md`의 Docker Compose 절차를 따릅니다.
+5. 미션별 `CHECKLIST.md`로 PR 전 점검을 수행합니다.
 
-특히 mission-10은 DB 컨테이너를 쓰므로 `starter/README.md`의 Docker 절차를 반드시 따라야 합니다.
+## 6) 공통 실행 예시
 
-## 6) Mission 01 실행 예시
+대부분의 미션은 `starter/` 폴더에서 아래처럼 실행합니다.
+
+```bash
+../run-in-docker.sh
+```
+
+Spring 미션은 테스트와 애플리케이션 실행을 각각 확인할 수 있습니다.
+
+```bash
+../run-in-docker.sh test
+../run-in-docker.sh bootRun
+```
+
+## 7) Mission 10 실행 예시
+
+`mission-10-todo-jpa`는 DB 컨테이너까지 함께 실행합니다.
+
+```bash
+cd missions/mission-10-todo-jpa/starter
+../run-in-docker.sh test
+../run-in-docker.sh bootRun
+```
+
+MySQL 옵션이 필요하면 아래처럼 실행합니다.
+
+```bash
+../run-in-docker.sh test-mysql
+../run-in-docker.sh bootRun-mysql
+```
+
+기본 호스트 DB 포트(`3306`)가 이미 사용 중이면 스크립트가 자동으로 다른 포트를 선택합니다.
+고정 포트를 쓰고 싶다면 `starter/.env.example`을 복사해 `.env`를 만든 뒤 `DB_PORT`를 지정하세요.
+
+## 8) Mission 01 실행 예시
 
 `mission-01-java-string-utils`는 학생 로컬 실행과 채점 환경을 맞추기 위해 Docker 실행 스크립트를 제공합니다.
 

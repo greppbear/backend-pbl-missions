@@ -4,14 +4,26 @@
 
 ## 실행 환경
 
-- Java 17+
-- Gradle 8+
+- Docker
+- Docker가 어렵다면 Java 17+ / Gradle 8+ 직접 설치 후 실행 가능
+
+## 권장 실행
+
+학생 로컬 실행과 채점 환경을 맞추기 위해 Docker 실행을 권장합니다.
+
+`starter/` 디렉토리에서 실행:
+
+```bash
+../run-in-docker.sh
+```
 
 ## 실행
 
 ```bash
 gradle test
 ```
+
+Docker 대신 로컬 Java/Gradle을 사용할 때만 위 명령을 사용하세요.
 
 ## 구현 위치
 
@@ -30,4 +42,5 @@ gradle test
 ## 제출 전 점검
 
 - `CHECKLIST.md`를 확인해 PR 전 점검을 완료하세요.
+- `../run-in-docker.sh` 실행 결과와 `gradle test` 결과가 동일한지 확인하세요.
 

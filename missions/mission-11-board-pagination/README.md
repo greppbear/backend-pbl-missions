@@ -18,7 +18,12 @@
 * REQUIREMENTS.md -> 페이징/정렬 규칙
 * API_SPEC.md -> 요청/응답 스펙
 * TEST_SPEC.md -> 자동 채점 기준
-* starter/ -> 시작용 Gradle 템플릿 및 공개 테스트 예시
+* starter/ -> Docker 권장 실행 템플릿 및 공개 테스트 예시
+
+## 실행 환경
+
+학생 로컬 실행과 자동 채점은 동일한 Docker 기반 Java 17 / Gradle 8.10.2 환경을 기준으로 합니다.
+기본 실행은 `starter/` 디렉토리에서 `../run-in-docker.sh test`와 `../run-in-docker.sh bootRun`을 사용하며, 세부 사용법은 `starter/README.md`를 참고하세요.
 
 ## 선수 지식
 

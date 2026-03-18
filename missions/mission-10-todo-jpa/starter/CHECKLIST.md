@@ -2,14 +2,15 @@
 
 ## 환경 확인
 
-- [ ] `.env`를 준비했고 DB 접속 정보가 올바르다.
+- [ ] 기본 설정 또는 `.env` 파일 기준으로 DB 접속 정보가 올바르다.
 - [ ] MariaDB 또는 MySQL 컨테이너가 정상 기동된다.
 - [ ] 로컬 테스트를 실제 DB 환경에서 실행했다.
 
 ## 실행 확인
 
-- [ ] `make test`(MariaDB) 또는 `make test-mysql`(MySQL)이 통과한다.
-- [ ] `make bootrun`으로 애플리케이션이 기동된다.
+- [ ] 권장 방식인 `../run-in-docker.sh test` 또는 `../run-in-docker.sh test-mysql`이 통과한다.
+- [ ] `make test` 또는 `make test-mysql`도 동일하게 통과한다.
+- [ ] 권장 방식인 `../run-in-docker.sh bootRun` 또는 `../run-in-docker.sh bootRun-mysql`으로 애플리케이션이 기동된다.
 - [ ] TODO 생성/조회/완료 API를 직접 호출해 동작을 확인했다.
 
 ## 구현 확인

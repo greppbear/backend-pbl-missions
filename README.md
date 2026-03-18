@@ -40,8 +40,10 @@
 3. `DOCKER_GUIDE.md`
    - Docker 설치 및 실행 방법이 익숙하지 않다면 먼저 확인합니다.
 4. 각 미션 폴더의 `README.md`
-   - 해당 미션의 목표와 실행 방법을 확인합니다.
-5. 각 미션의 `PROBLEM.md`, `REQUIREMENTS.md`, `TEST_SPEC.md`
+   - 해당 미션의 목표와 Docker 실행 방식을 먼저 확인합니다.
+5. 각 미션의 `starter/README.md`
+   - `../run-in-docker.sh` 기준 실행 명령을 먼저 확인합니다.
+6. 각 미션의 `PROBLEM.md`, `REQUIREMENTS.md`, `TEST_SPEC.md`
    - 문제 상황, 요구사항, 테스트 관점을 순서대로 읽고 구현합니다.
 
 초기 설정 문서:
@@ -72,8 +74,8 @@ missions
  ├ mission-13-auth-jwt
  ├ mission-14-inventory-transaction
  ├ mission-15-course-enrollment
- ├ mission-cache
- └ mission-event-async
+ ├ mission-16-cache
+ └ mission-17-event-async
 ```
 
 각 미션은 다음 문서로 구성됩니다.

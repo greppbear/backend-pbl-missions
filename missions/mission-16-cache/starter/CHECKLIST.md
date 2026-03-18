@@ -2,8 +2,10 @@
 
 ## 실행 확인
 
+- [ ] 권장 방식인 `../run-in-docker.sh test`로 테스트를 실행해 확인했다.
 - [ ] `gradle test`가 로컬에서 통과한다.
-- [ ] `gradle bootRun`으로 애플리케이션이 기동된다.
+- [ ] 권장 방식인 `../run-in-docker.sh bootRun`으로 애플리케이션이 기동된다.
+- [ ] `gradle bootRun`으로도 동일하게 기동된다.
 - [ ] API를 최소 1회 이상 직접 호출해 응답을 확인했다.
 
 ## 구현 확인
