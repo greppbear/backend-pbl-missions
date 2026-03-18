@@ -32,6 +32,7 @@
 Docker가 익숙하지 않다면 아래 가이드를 먼저 확인하세요.
 
 - `DOCKER_GUIDE.md`
+- `GITHUB_SETUP_GUIDE.md`
 
 ---
 
