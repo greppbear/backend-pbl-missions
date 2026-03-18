@@ -7,6 +7,7 @@
 ### 클래스 규칙
 
 * 클래스명은 `StringUtils` 여야 한다.
+* `src/main/java/StringUtils.java`는 starter와 동일하게 **package 선언 없이** 작성해야 한다.
 * 클래스는 `final` 이어야 한다.
 * 인스턴스 생성을 막기 위해 기본 생성자는 `private` 이어야 한다.
 * 아래 메서드는 모두 `public static` 으로 제공해야 한다.

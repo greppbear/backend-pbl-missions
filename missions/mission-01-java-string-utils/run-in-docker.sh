@@ -2,10 +2,29 @@
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-WORKSPACE_DIR="${1:-$SCRIPT_DIR/starter}"
+WORKSPACE_INPUT="${1:-$SCRIPT_DIR/starter}"
 IMAGE_TAG="devcos-mission-01-java-string-utils:${RANDOM}${RANDOM}"
 HOST_UID="${HOST_UID:-$(id -u)}"
 HOST_GID="${HOST_GID:-$(id -g)}"
+
+resolve_dir() {
+  local input="$1"
+
+  if [[ -d "$input" ]]; then
+    (cd "$input" && pwd)
+    return 0
+  fi
+
+  if [[ -d "$SCRIPT_DIR/$input" ]]; then
+    (cd "$SCRIPT_DIR/$input" && pwd)
+    return 0
+  fi
+
+  echo "[ERROR] workspace directory not found: $input" >&2
+  exit 1
+}
+
+WORKSPACE_DIR="$(resolve_dir "$WORKSPACE_INPUT")"
 
 cleanup() {
   docker image rm -f "$IMAGE_TAG" >/dev/null 2>&1 || true

@@ -29,6 +29,10 @@ Docker 대신 로컬 Java/Gradle을 사용할 때만 위 명령을 사용하세�
 
 - `src/main/java/StringUtils.java`
 
+주의:
+- 이 starter는 **default package** 기준으로 구성되어 있습니다.
+- `StringUtils.java`에 `package ...;` 선언을 추가하면 공개 테스트와 자동 채점이 깨질 수 있습니다.
+
 ## 공개 테스트
 
 - `src/test/java/StringUtilsPublicTest.java`
