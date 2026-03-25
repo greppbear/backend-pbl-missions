@@ -1,0 +1,5 @@
+{
+  "signupRejectsInvalidEmail": "DTO에 이메일 검증 규칙이 있어도 Controller에서 `@Valid`가 빠지면 요청 검증이 실제로 동작하지 않습니다.",
+  "signupRejectsTooYoungAge": "나이 범위 검증이 DTO와 요청 흐름에 연결되어야 합니다. 14세 미만을 400으로 막아야 합니다.",
+  "duplicateEmailReturnsConflict": "중복 이메일은 validation이 아니라 도메인 규칙입니다. 409 Conflict로 구분해 주세요."
+}

@@ -1,0 +1,5 @@
+{
+  "validationFailureUsesStandardErrorShape": "검증 실패도 기본 Spring 오류 JSON이 아니라 공통 오류 응답 DTO로 맞춰야 합니다. fieldErrors도 함께 내려가야 합니다.",
+  "duplicateEmailReturnsConflictWithCode": "중복 이메일은 409와 공통 오류 응답을 사용해야 합니다. code/message/timestamp를 확인해 보세요.",
+  "missingPostUsesSameErrorContract": "리소스 없음도 동일한 오류 계약을 따라야 합니다. 404만 맞추는 것으로 끝나면 안 됩니다."
+}

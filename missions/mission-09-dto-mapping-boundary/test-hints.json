@@ -1,0 +1,5 @@
+{
+  "listReturnsSummaryDtoWithoutInternalFields": "목록 응답은 요약 DTO여야 합니다. content, authorEmail, internalNote 같은 내부 필드는 목록에 포함되지 않아야 합니다.",
+  "detailReturnsDetailDtoWithAuthorName": "상세 응답은 content를 포함하되, 작성자 이메일 같은 내부 필드는 숨겨야 합니다.",
+  "missingPostReturns404": "존재하지 않는 게시글 상세 조회는 404와 일관된 오류 응답을 반환해야 합니다."
+}

@@ -1,0 +1,5 @@
+{
+  "rejectsPercentAndAmountTogether": "필드 두 개의 조합 규칙은 보통 객체 단위 validation이 필요합니다.",
+  "rejectsWhenNoDiscountProvided": "할인율과 할인금액이 모두 비어 있는 경우도 검증 대상입니다.",
+  "rejectsWhenStartDateIsAfterEndDate": "시작일/종료일 관계 검증은 단일 필드가 아니라 객체 전체 규칙입니다."
+}

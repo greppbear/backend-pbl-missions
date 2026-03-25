@@ -1,0 +1,5 @@
+{
+  "signupStoresEncodedPassword": "회원가입 후 저장된 비밀번호는 raw 문자열과 달라야 합니다. PasswordEncoder를 실제 저장 흐름에 연결해 보세요.",
+  "loginRejectsWrongPassword": "로그인 비교는 저장된 encoded password와 raw password를 직접 equals로 비교하면 안 됩니다.",
+  "duplicateEmailReturnsConflict": "중복 이메일은 회원가입 단계에서 409로 구분해 주세요."
+}
