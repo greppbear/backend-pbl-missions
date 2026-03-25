@@ -51,3 +51,5 @@
 - 변경된 mission 디렉토리만 골라서 dispatch합니다.
 - 여러 미션이 동시에 바뀌면 미션별로 dispatch를 따로 보냅니다.
 - V1 기본 트랙과는 grading 저장소를 분리해 운영하는 전제를 가집니다.
+- 학생 PR comment에는 `Total tests / Passed / Failed / Errors / Skipped`만 표시됩니다.
+- hidden 테스트의 개별 결과와 기준 설명은 학생 저장소에 공개하지 않고, 강사는 `pbl-grading-system` workflow run에서만 확인합니다.
