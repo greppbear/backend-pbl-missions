@@ -1,4 +1,6 @@
 name: Dispatch Changed Missions Grading
+run-name: >-
+  dispatch | ${{ github.repository }} | PR #${{ github.event.pull_request.number }} | ${{ github.event.pull_request.head.sha }}
 
 on:
   pull_request_target:
