@@ -1,9 +1,6 @@
-name: mission13-todo-jpa
-
 services:
   db:
     image: mariadb:11.4.5
-    container_name: mission13-db
     restart: unless-stopped
     environment:
       MARIADB_DATABASE: ${DB_NAME:-mission13}
@@ -26,7 +23,6 @@ services:
 
   app:
     image: gradle:8.10.2-jdk21
-    container_name: mission13-app
     working_dir: /workspace
     depends_on:
       db:
