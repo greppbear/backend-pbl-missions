@@ -12,7 +12,7 @@
 - Docker
 - Docker Compose (`docker compose`)
 - 컨테이너 내부 기준:
-  - Java 17
+  - Java 21
   - Gradle 8.10.2
 
 ## 기본 실행 방식

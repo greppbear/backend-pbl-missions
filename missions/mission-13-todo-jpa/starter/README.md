@@ -6,7 +6,7 @@ TODO JPA 미션 시작 템플릿입니다.
 ## 실행 환경
 
 - Docker + Docker Compose
-- (컨테이너 내부) Java 17 / Gradle 8.10.2
+- (컨테이너 내부) Java 21 / Gradle 8.10.2
 - DB: MariaDB 11.4.5 (기본), MySQL 8.4.2 (옵션)
 
 ## 권장 실행

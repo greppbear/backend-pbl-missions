@@ -5,7 +5,7 @@
 ## 실행 환경
 
 - Docker
-- Docker가 어렵다면 Java 17+ / Gradle 8+ 직접 설치 후 실행 가능
+- Docker가 어렵다면 Java 21+ / Gradle 8+ 직접 설치 후 실행 가능
 
 ## 권장 실행
 

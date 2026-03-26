@@ -24,7 +24,7 @@ JPA 기반 데이터베이스 영속화 방식으로 확장합니다.
 
 ## 실행 환경
 
-학생 로컬 실행과 자동 채점은 동일한 Docker 기반 Java 17 / Gradle 8.10.2 환경을 기준으로 합니다.
+학생 로컬 실행과 자동 채점은 동일한 Docker 기반 Java 21 / Gradle 8.10.2 환경을 기준으로 합니다.
 기본 실행은 `starter/` 디렉토리에서 `../run-in-docker.sh test` 또는 `../run-in-docker.sh bootRun`을 사용하고, DB 설정이 필요하면 `starter/.env.example` 또는 `.env`를 조정하세요.
 
 ## 선수 지식

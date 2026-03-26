@@ -25,7 +25,7 @@ services:
       - mission13-db-data:/var/lib/mysql
 
   app:
-    image: gradle:8.10.2-jdk17
+    image: gradle:8.10.2-jdk21
     container_name: mission13-app
     working_dir: /workspace
     depends_on:
