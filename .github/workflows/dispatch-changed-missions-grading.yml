@@ -1,4 +1,6 @@
 name: Dispatch Changed Missions Grading
+run-name: >-
+  dispatch | ${{ github.repository }} | PR #${{ github.event.pull_request.number }} | ${{ github.event.pull_request.head.sha }}
 
 on:
   pull_request_target:
@@ -76,8 +78,7 @@ jobs:
               if (!m) continue;
               const slug = m[1];
               const num = m[2];
-              const title = `Mission ${num}`;
-              changedMissions.set(slug, { slug, title });
+              changedMissions.set(slug, { slug, title: `Mission ${num}` });
             }
 
             if (changedMissions.size === 0) {
@@ -86,7 +87,9 @@ jobs:
             }
 
             for (const mission of changedMissions.values()) {
-              const payload = {
+              await github.request('POST /repos/{owner}/{repo}/dispatches', {
+                owner,
+                repo,
                 event_type: 'grade_mission_pr',
                 client_payload: {
                   mission_slug: mission.slug,
@@ -94,15 +97,9 @@ jobs:
                   student_repository: pr.head.repo.full_name,
                   student_ref: pr.head.sha,
                   student_project_dir: `missions/${mission.slug}/starter`,
-                  comment_repository: context.repo.owner + '/' + context.repo.repo,
+                  comment_repository: currentRepo,
                   pr_number: pr.number
                 }
-              };
-
-              await github.request('POST /repos/{owner}/{repo}/dispatches', {
-                owner,
-                repo,
-                ...payload
               });
 
               core.info(`Dispatched ${mission.slug} grading to ${target} for PR #${pr.number}`);

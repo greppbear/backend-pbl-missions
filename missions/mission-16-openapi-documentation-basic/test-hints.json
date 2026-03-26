@@ -1,0 +1,5 @@
+{
+  "openApiDocsEndpointIsAvailable": "먼저 springdoc 의존성과 `/v3/api-docs` 노출 여부를 확인해 보세요.",
+  "docsContainCorePaths": "회원가입/로그인/게시글 조회가 실제 문서에 잡히는지 확인해 보세요.",
+  "protectedEndpointDeclaresSecurityRequirement": "보호 API는 문서에 security requirement가 있어야 합니다. 구현이 아니라 문서 계약 관점으로 보세요."
+}

@@ -1,11 +1,3 @@
-.gradle/
-build/
-out/
-.idea/
-**/.gradle/
-**/build/
-**/out/
-**/.idea/
-.DS_Store
-
-**/__pycache__/
+missions/*/starter/.gradle/
+missions/*/starter/build/
+missions/*/starter/out/
