@@ -17,7 +17,6 @@ public class TodoService {
     }
 
     public ResponseEntity<?> create(CreateTodoRequest request) {
-        validateTitle(request);
         throw notImplemented("TODO: create TODO를 JPA 엔티티로 저장하고 201 응답을 반환하세요.");
     }
 
@@ -31,17 +30,6 @@ public class TodoService {
 
     public ResponseEntity<?> complete(Long id) {
         throw notImplemented("TODO: 완료 처리 후 상태를 DB에 반영하고 재완료는 409를 반환하세요.");
-    }
-
-    private String validateTitle(CreateTodoRequest request) {
-        if (request == null || request.title() == null || request.title().isBlank()) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "BAD_REQUEST", "title must not be blank");
-        }
-        String title = request.title().trim();
-        if (title.length() > 100) {
-            throw new ApiException(HttpStatus.BAD_REQUEST, "BAD_REQUEST", "title length must be 1..100");
-        }
-        return title;
     }
 
     private ApiException notImplemented(String message) {

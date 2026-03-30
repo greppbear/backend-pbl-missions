@@ -19,9 +19,6 @@ public class ProductService {
     }
 
     public ResponseEntity<?> createProduct(CreateProductRequest request) {
-        if (request == null || request.name() == null || request.name().isBlank() || request.price() <= 0) {
-            return ResponseEntity.badRequest().body(Map.of("code", "BAD_REQUEST", "timestamp", Instant.now().toString()));
-        }
         return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body(Map.of(
                 "code", "NOT_IMPLEMENTED",
                 "message", "TODO: 상품 생성과 201 응답을 구현하세요.",

@@ -24,7 +24,7 @@
 
 ## 실행 환경
 
-학생 로컬 실행과 자동 채점은 동일한 Docker 기반 Java 21 / Gradle 8.10.2 환경을 기준으로 합니다.
+이 미션은 로컬 실행과 채점 모두 Docker 기반 Java 21 / Gradle 8.10.2 환경에서 진행합니다.
 기본 실행은 `starter/` 디렉토리에서 `../run-in-docker.sh test`와 `../run-in-docker.sh bootRun`을 사용하며, 세부 사용법은 `starter/README.md`를 참고하세요.
 
 ## 선수 지식

@@ -2,11 +2,9 @@ package starter.service;
 
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import starter.dto.auth.LoginRequest;
 import starter.dto.auth.SignupRequest;
-import starter.entity.AppUser;
 import starter.repository.AppUserRepository;
 
 import java.util.Map;
@@ -14,30 +12,18 @@ import java.util.Map;
 @Service
 public class AuthService {
     private final AppUserRepository appUserRepository;
-    private final PasswordEncoder passwordEncoder;
 
-    public AuthService(AppUserRepository appUserRepository, PasswordEncoder passwordEncoder) {
+    public AuthService(AppUserRepository appUserRepository) {
         this.appUserRepository = appUserRepository;
-        this.passwordEncoder = passwordEncoder;
     }
 
     public ResponseEntity<?> signup(SignupRequest request) {
-        if (appUserRepository.existsByEmail(request.email().trim())) {
-            return ResponseEntity.status(HttpStatus.CONFLICT).body(Map.of("code", "DUPLICATE_EMAIL"));
-        }
-        AppUser saved = appUserRepository.save(new AppUser(request.email().trim(), request.password()));
-        return ResponseEntity.status(HttpStatus.CREATED).body(Map.of("id", saved.getId(), "email", saved.getEmail()));
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)
+                .body(Map.of("code", "NOT_IMPLEMENTED", "message", "TODO: 비밀번호 인코딩과 회원가입을 구현하세요."));
     }
 
     public ResponseEntity<?> login(LoginRequest request) {
-        AppUser user = appUserRepository.findByEmail(request.email().trim())
-                .orElse(null);
-        if (user == null) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("code", "UNAUTHORIZED"));
-        }
-        if (!user.getPassword().equals(request.password())) {
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(Map.of("code", "UNAUTHORIZED"));
-        }
-        return ResponseEntity.ok(Map.of("id", user.getId(), "email", user.getEmail(), "authenticated", true));
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)
+                .body(Map.of("code", "NOT_IMPLEMENTED", "message", "TODO: 로그인 검증과 인증 응답을 구현하세요."));
     }
 }

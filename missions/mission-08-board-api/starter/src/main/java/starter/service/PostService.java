@@ -20,9 +20,6 @@ public class PostService {
     }
 
     public ResponseEntity<?> create(CreatePostRequest request) {
-        if (request == null || isBlank(request.title()) || isBlank(request.content())) {
-            return badRequest("title/content must not be blank");
-        }
         return notImplemented("TODO: 게시글 생성과 201 응답을 구현하세요.");
     }
 
@@ -35,22 +32,11 @@ public class PostService {
     }
 
     public ResponseEntity<?> update(Long id, UpdatePostRequest request) {
-        if (request == null || isBlank(request.title()) || isBlank(request.content())) {
-            return badRequest("title/content must not be blank");
-        }
         return notImplemented("TODO: 게시글 수정과 404 규칙을 구현하세요.");
     }
 
     public ResponseEntity<?> delete(Long id) {
         return notImplemented("TODO: 게시글 삭제와 204/404 규칙을 구현하세요.");
-    }
-
-    private boolean isBlank(String value) {
-        return value == null || value.isBlank();
-    }
-
-    private ResponseEntity<ErrorResponse> badRequest(String message) {
-        return ResponseEntity.badRequest().body(new ErrorResponse("BAD_REQUEST", message, Instant.now()));
     }
 
     private ResponseEntity<ErrorResponse> notImplemented(String message) {

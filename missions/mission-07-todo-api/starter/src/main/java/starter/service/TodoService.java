@@ -19,13 +19,6 @@ public class TodoService {
     }
 
     public ResponseEntity<?> create(CreateTodoRequest request) {
-        if (request == null || request.title() == null || request.title().isBlank()) {
-            return badRequest("title must not be blank");
-        }
-        String title = request.title().trim();
-        if (title.length() > 100) {
-            return badRequest("title length must be 1..100");
-        }
         return notImplemented("TODO: 생성 요청을 처리하고 201 응답을 반환하세요.");
     }
 
@@ -39,10 +32,6 @@ public class TodoService {
 
     public ResponseEntity<?> complete(Long id) {
         return notImplemented("TODO: 완료 처리와 409 재완료 규칙을 구현하세요.");
-    }
-
-    private ResponseEntity<ErrorResponse> badRequest(String message) {
-        return ResponseEntity.badRequest().body(new ErrorResponse("BAD_REQUEST", message, Instant.now()));
     }
 
     private ResponseEntity<ErrorResponse> notImplemented(String message) {

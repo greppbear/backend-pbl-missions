@@ -5,8 +5,8 @@ services:
     environment:
       MARIADB_DATABASE: ${DB_NAME:-mission19}
       MARIADB_USER: ${DB_USER:-mission}
-      MARIADB_PASSWORD: ${DB_PASSWORD:-mission1234}
-      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-root1234}
+      MARIADB_PASSWORD: ${DB_PASSWORD:-Gr3pp@BaseTrack2026Db%X7}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:-Gr3pp@BaseTrack2026Root%Q9}
       TZ: Asia/Seoul
     ports:
       - "${DB_PORT:-3306}:3306"
@@ -14,7 +14,7 @@ services:
       - --character-set-server=utf8mb4
       - --collation-server=utf8mb4_unicode_ci
     healthcheck:
-      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-uroot", "-p${DB_ROOT_PASSWORD:-root1234}"]
+      test: ["CMD", "mariadb-admin", "ping", "-h", "localhost", "-uroot", "-p${DB_ROOT_PASSWORD:-Gr3pp@BaseTrack2026Root%Q9}"]
       interval: 5s
       timeout: 5s
       retries: 20
@@ -30,7 +30,7 @@ services:
     environment:
       SPRING_DATASOURCE_URL: ${SPRING_DATASOURCE_URL:-jdbc:mariadb://db:3306/mission19?useUnicode=true&characterEncoding=utf8}
       SPRING_DATASOURCE_USERNAME: ${SPRING_DATASOURCE_USERNAME:-mission}
-      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-mission1234}
+      SPRING_DATASOURCE_PASSWORD: ${SPRING_DATASOURCE_PASSWORD:-Gr3pp@BaseTrack2026Db%X7}
       SPRING_DATASOURCE_DRIVER_CLASS_NAME: ${SPRING_DATASOURCE_DRIVER_CLASS_NAME:-org.mariadb.jdbc.Driver}
       SPRING_JPA_HIBERNATE_DDL_AUTO: ${SPRING_JPA_HIBERNATE_DDL_AUTO:-update}
       TZ: Asia/Seoul

@@ -1,6 +1,5 @@
 package starter;
 
-import jakarta.validation.Valid;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -19,7 +18,7 @@ public class PromotionController {
     }
 
     @PostMapping
-    public ResponseEntity<?> create(@Valid @RequestBody CreatePromotionRequest request) {
+    public ResponseEntity<?> create(@RequestBody CreatePromotionRequest request) {
         return promotionService.create(request);
     }
 }

@@ -5,8 +5,8 @@
 Request
 ```json
 {
-  "email": "user@example.com",
-  "password": "password123"
+  "email": "dev.user@example.com",
+  "password": "S3cure!Pass2026"
 }
 ```
 
@@ -14,7 +14,7 @@ Response 201
 ```json
 {
   "id": 1,
-  "email": "user@example.com"
+  "email": "dev.user@example.com"
 }
 ```
 
@@ -31,15 +31,15 @@ Error 409
 Request
 ```json
 {
-  "email": "user@example.com",
-  "password": "password123"
+  "email": "dev.user@example.com",
+  "password": "S3cure!Pass2026"
 }
 ```
 
 Response 200
 ```json
 {
-  "accessToken": "<jwt-token>",
+  "accessToken": "eyJhbGciOiJIUzI1NiJ9.<payload>.<signature>",
   "tokenType": "Bearer",
   "expiresIn": 3600
 }
@@ -57,12 +57,12 @@ Error 401
 
 Header
 
-`Authorization: Bearer <jwt-token>`
+`Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.<payload>.<signature>`
 
 Response 200
 ```json
 {
   "id": 1,
-  "email": "user@example.com"
+  "email": "dev.user@example.com"
 }
 ```

@@ -19,12 +19,12 @@
 * PROBLEM.md -> 재고 정합성 문제 시나리오
 * REQUIREMENTS.md -> 주문/재고/예외 규칙
 * API_SPEC.md -> 요청/응답 명세
-* TEST_SPEC.md -> 자동 채점 기준
+* TEST_SPEC.md -> 공개 테스트에서 확인하는 항목
 * starter/ -> Docker 권장 실행 템플릿 및 공개 테스트 예시
 
 ## 실행 환경
 
-학생 로컬 실행과 자동 채점은 동일한 Docker 기반 Java 21 / Gradle 8.10.2 환경을 기준으로 합니다.
+이 미션은 로컬 실행과 채점 모두 Docker 기반 Java 21 / Gradle 8.10.2 환경에서 진행합니다.
 기본 실행은 `starter/` 디렉토리에서 `../run-in-docker.sh test`와 `../run-in-docker.sh bootRun`을 사용하며, 이 미션은 MariaDB 컨테이너를 함께 기동합니다. 세부 사용법은 `starter/README.md`를 참고하세요.
 
 ## 선수 지식
