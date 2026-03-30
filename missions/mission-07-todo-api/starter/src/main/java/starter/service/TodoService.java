@@ -2,18 +2,16 @@ package starter.service;
 
 import starter.dto.common.ErrorResponse;
 import starter.dto.todo.CreateTodoRequest;
-import starter.dto.todo.TodoResponse;
-import starter.model.Todo;
 import starter.repository.TodoRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.time.Instant;
-import java.util.List;
 
 @Service
 public class TodoService {
+    @SuppressWarnings("unused")
     private final TodoRepository todoRepository;
 
     public TodoService(TodoRepository todoRepository) {
@@ -28,46 +26,27 @@ public class TodoService {
         if (title.length() > 100) {
             return badRequest("title length must be 1..100");
         }
-        Todo saved = todoRepository.save(title);
-        return ResponseEntity.status(HttpStatus.CREATED).body(TodoResponse.from(saved));
+        return notImplemented("TODO: 생성 요청을 처리하고 201 응답을 반환하세요.");
     }
 
     public ResponseEntity<?> get(Long id) {
-        Todo todo = todoRepository.findById(id);
-        if (todo == null) {
-            return notFound("todo not found");
-        }
-        return ResponseEntity.ok(TodoResponse.from(todo));
+        return notImplemented("TODO: ID로 TODO를 조회하고 없으면 404를 반환하세요.");
     }
 
     public ResponseEntity<?> list() {
-        List<TodoResponse> result = todoRepository.findAll().stream().map(TodoResponse::from).toList();
-        return ResponseEntity.ok(result);
+        return notImplemented("TODO: 저장된 TODO 목록을 응답 DTO로 변환해 반환하세요.");
     }
 
     public ResponseEntity<?> complete(Long id) {
-        Todo todo = todoRepository.findById(id);
-        if (todo == null) {
-            return notFound("todo not found");
-        }
-        if (todo.completed()) {
-            return conflict("already completed");
-        }
-        Todo completed = todoRepository.markCompleted(id);
-        return ResponseEntity.ok(TodoResponse.from(completed));
+        return notImplemented("TODO: 완료 처리와 409 재완료 규칙을 구현하세요.");
     }
 
     private ResponseEntity<ErrorResponse> badRequest(String message) {
         return ResponseEntity.badRequest().body(new ErrorResponse("BAD_REQUEST", message, Instant.now()));
     }
 
-    private ResponseEntity<ErrorResponse> notFound(String message) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(new ErrorResponse("NOT_FOUND", message, Instant.now()));
-    }
-
-    private ResponseEntity<ErrorResponse> conflict(String message) {
-        return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(new ErrorResponse("CONFLICT", message, Instant.now()));
+    private ResponseEntity<ErrorResponse> notImplemented(String message) {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)
+                .body(new ErrorResponse("NOT_IMPLEMENTED", message, Instant.now()));
     }
 }

@@ -16,7 +16,9 @@
 ## 구현 확인
 
 - [ ] `REQUIREMENTS.md`의 JPA/DB 관련 요구사항을 반영했다.
+- [ ] `TodoService`의 생성/조회/목록/완료 로직을 직접 구현했다.
 - [ ] Entity/DTO를 분리했다.
+- [ ] `TodoRepository`가 Spring Data JPA 기반으로 동작한다.
 - [ ] `TEST_SPEC.md`의 public 시나리오를 직접 점검했다.
 
 ## 코드 품질

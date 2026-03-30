@@ -39,8 +39,12 @@ Docker 대신 로컬 Java/Gradle을 사용할 때만 위 명령을 사용하세�
 
 - `src/test/java/AuthJwtStarterPublicTest.java`
 
-초기 상태에서는 일부 테스트가 실패하도록 구성되어 있습니다.
-요구사항(`REQUIREMENTS.md`)과 API 스펙(`API_SPEC.md`)을 기준으로 구현을 보강해 주세요.
+이번 starter는 실행 골격과 DTO/예외 응답 뼈대만 제공합니다.
+핵심 비즈니스 로직은 학생이 직접 완성해야 합니다.
+
+- service 계층의 주요 생성/조회/수정/상태 변경 로직
+- 요구사항에 맞는 상태 코드와 예외 응답 흐름
+- persistence 또는 저장소 연동 결과를 응답 DTO에 반영하는 처리
 
 ## 제출 전 점검
 

@@ -1,18 +1,15 @@
 package starter.service;
 
-import starter.dto.post.PageResponse;
-import starter.dto.post.PostResponse;
-import starter.model.Post;
 import starter.repository.PostQueryRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
-import java.util.Comparator;
-import java.util.List;
 import java.util.Map;
 
 @Service
 public class PostQueryService {
+    @SuppressWarnings("unused")
     private final PostQueryRepository postQueryRepository;
 
     public PostQueryService(PostQueryRepository postQueryRepository) {
@@ -26,24 +23,9 @@ public class PostQueryService {
         if (!"createdAt,desc".equals(sort) && !"createdAt,asc".equals(sort)) {
             return ResponseEntity.badRequest().body(Map.of("code", "BAD_REQUEST", "message", "invalid sort"));
         }
-
-        List<Post> sorted = postQueryRepository.findAll();
-        sorted.sort("createdAt,desc".equals(sort)
-                ? Comparator.comparing(Post::createdAt).reversed()
-                : Comparator.comparing(Post::createdAt));
-
-        int from = page * size;
-        int to = Math.min(from + size, sorted.size());
-        List<PostResponse> content = from >= sorted.size()
-                ? List.of()
-                : sorted.subList(from, to).stream().map(PostResponse::from).toList();
-
-        return ResponseEntity.ok(new PageResponse(
-                content,
-                page,
-                size,
-                sorted.size(),
-                (int) Math.ceil((double) sorted.size() / size),
-                to < sorted.size()));
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body(Map.of(
+                "code", "NOT_IMPLEMENTED",
+                "message", "TODO: 정렬/페이징 조회와 페이지 응답 생성을 구현하세요."
+        ));
     }
 }

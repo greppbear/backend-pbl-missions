@@ -59,6 +59,13 @@ DB_PORT=3307 make up
 - `src/main/java/TodoController.java`
 - `src/main/java/starter/**`
 
+이번 starter는 실행 골격과 JPA 매핑 뼈대만 제공합니다.
+다음 구현은 학생이 직접 완성해야 합니다.
+
+- `TodoService`의 생성/조회/목록/완료 로직
+- `Todo` 엔티티 상태 전이와 DTO 매핑 흐름 검증
+- JPA 저장/조회/완료 처리의 일관성 확인
+
 ## 공개 테스트
 
 - `src/test/java/TodoJpaStarterPublicTest.java`
