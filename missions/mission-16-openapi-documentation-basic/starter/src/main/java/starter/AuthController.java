@@ -5,6 +5,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import starter.dto.auth.LoginResponse;
 import starter.dto.member.SignupRequest;
 
 import java.util.Map;
@@ -22,6 +23,6 @@ public class AuthController {
     @PostMapping("/login")
     @Operation(summary = "로그인")
     public ResponseEntity<?> login(@RequestBody SignupRequest request) {
-        return ResponseEntity.ok(Map.of("token", "sample-token"));
+        return ResponseEntity.ok(LoginResponse.demo());
     }
 }

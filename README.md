@@ -137,6 +137,13 @@ cd missions/mission-09-dto-mapping-boundary/starter
 ```
 
 JPA/DB 미션은 `bootRun`도 함께 확인할 수 있습니다.
+특히 아래 미션은 실제 MariaDB 컨테이너를 함께 띄우는 흐름을 사용합니다.
+
+- `mission-13-todo-jpa`
+- `mission-17-board-pagination`
+- `mission-18-order-domain`
+- `mission-19-inventory-transaction`
+- `mission-20-course-enrollment`
 
 ```bash
 cd missions/mission-13-todo-jpa/starter

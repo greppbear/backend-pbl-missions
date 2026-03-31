@@ -18,23 +18,15 @@ public class OrderService {
     }
 
     public ResponseEntity<?> createOrder(CreateOrderRequest request) {
-        if (request == null || request.productName() == null || request.productName().isBlank() || request.quantity() < 1) {
-            return ResponseEntity.badRequest().body(Map.of("code", "BAD_REQUEST", "message", "invalid input"));
-        }
-        Order order = orderRepository.save(request.productName().trim(), request.quantity());
-        // TODO: 주문 생성 후 OrderCreatedEvent를 발행하세요.
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(Map.of("id", order.id(), "productName", order.productName(),
-                        "quantity", order.quantity(), "status", order.status()));
+        return notImplemented("TODO: 주문 생성과 이벤트 발행 흐름을 구현하세요.");
     }
 
     public ResponseEntity<?> getOrder(Long id) {
-        Order order = orderRepository.findById(id);
-        if (order == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("code", "ORDER_NOT_FOUND", "message", "order not found"));
-        }
-        return ResponseEntity.ok(Map.of("id", order.id(), "productName", order.productName(),
-                "quantity", order.quantity(), "status", order.status()));
+        return notImplemented("TODO: 주문 조회 응답을 구현하세요.");
+    }
+
+    private ResponseEntity<?> notImplemented(String message) {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)
+                .body(Map.of("code", "NOT_IMPLEMENTED", "message", message));
     }
 }

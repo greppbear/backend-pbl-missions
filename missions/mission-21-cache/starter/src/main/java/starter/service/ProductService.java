@@ -19,44 +19,23 @@ public class ProductService {
     }
 
     public ResponseEntity<?> createProduct(CreateProductRequest request) {
-        if (request == null || request.name() == null || request.name().isBlank() || request.price() < 0) {
-            return ResponseEntity.badRequest().body(Map.of("code", "BAD_REQUEST", "message", "invalid input"));
-        }
-        Product product = productRepository.save(request.name().trim(), request.price());
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(Map.of("id", product.id(), "name", product.name(), "price", product.price()));
+        return notImplemented("TODO: 상품 생성과 캐시 흐름을 함께 구현하세요.");
     }
 
     public ResponseEntity<?> getProduct(Long id) {
-        Product product = productRepository.findById(id);
-        if (product == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("code", "PRODUCT_NOT_FOUND", "message", "product not found"));
-        }
-        return ResponseEntity.ok(Map.of("id", product.id(), "name", product.name(), "price", product.price()));
+        return notImplemented("TODO: 상품 조회에 캐시를 적용하세요.");
     }
 
     public ResponseEntity<?> updateProduct(Long id, UpdateProductRequest request) {
-        if (request == null || request.name() == null || request.name().isBlank() || request.price() < 0) {
-            return ResponseEntity.badRequest().body(Map.of("code", "BAD_REQUEST", "message", "invalid input"));
-        }
-        Product existing = productRepository.findById(id);
-        if (existing == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("code", "PRODUCT_NOT_FOUND", "message", "product not found"));
-        }
-        Product updated = new Product(id, request.name().trim(), request.price());
-        productRepository.update(updated);
-        return ResponseEntity.ok(Map.of("id", updated.id(), "name", updated.name(), "price", updated.price()));
+        return notImplemented("TODO: 수정 시 캐시 무효화까지 구현하세요.");
     }
 
     public ResponseEntity<?> deleteProduct(Long id) {
-        Product existing = productRepository.findById(id);
-        if (existing == null) {
-            return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                    .body(Map.of("code", "PRODUCT_NOT_FOUND", "message", "product not found"));
-        }
-        productRepository.deleteById(id);
-        return ResponseEntity.noContent().build();
+        return notImplemented("TODO: 삭제 시 캐시 무효화까지 구현하세요.");
+    }
+
+    private ResponseEntity<?> notImplemented(String message) {
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)
+                .body(Map.of("code", "NOT_IMPLEMENTED", "message", message));
     }
 }

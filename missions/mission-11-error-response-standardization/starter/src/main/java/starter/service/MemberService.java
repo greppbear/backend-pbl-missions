@@ -3,11 +3,11 @@ package starter.service;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import starter.dto.member.MemberResponse;
+import starter.dto.common.ErrorResponse;
 import starter.dto.member.SignupRequest;
-import starter.exception.DuplicateEmailException;
-import starter.model.Member;
 import starter.repository.MemberRepository;
+
+import java.time.Instant;
 
 @Service
 public class MemberService {
@@ -18,10 +18,7 @@ public class MemberService {
     }
 
     public ResponseEntity<?> signup(SignupRequest request) {
-        if (memberRepository.existsByEmail(request.email().trim())) {
-            throw new DuplicateEmailException();
-        }
-        Member saved = memberRepository.save(request.name().trim(), request.email().trim(), request.age());
-        return ResponseEntity.status(HttpStatus.CREATED).body(MemberResponse.from(saved));
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)
+                .body(new ErrorResponse("NOT_IMPLEMENTED", "TODO: 표준 에러 응답과 회원가입 로직을 구현하세요.", Instant.now(), null));
     }
 }

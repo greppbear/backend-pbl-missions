@@ -5,14 +5,14 @@
 핵심 원칙:
 - 학생 로컬 실행과 채점 환경을 최대한 비슷하게 맞춥니다.
 - 대부분의 미션은 `starter/` 디렉토리에서 `../run-in-docker.sh`로 시작합니다.
-- Java 버전은 `17`, Gradle 버전은 `8.10.2`를 기준으로 통일합니다.
+- Java 버전은 `21`, Gradle 버전은 `8.10.2`를 기준으로 통일합니다.
 
 ## 공통 실행 환경
 
 - Docker
 - Docker Compose (`docker compose`)
 - 컨테이너 내부 기준:
-  - Java 17
+  - Java 21
   - Gradle 8.10.2
 
 ## 기본 실행 방식
@@ -44,9 +44,17 @@ cd missions/mission-14-password-login-basic/starter
 ../run-in-docker.sh bootRun
 ```
 
-## 예시 3 — TODO JPA
+## 예시 3 — 실제 DB를 함께 띄우는 미션
 
-`mission-13-todo-jpa`는 DB 컨테이너를 함께 띄우는 구조입니다.
+아래 5개 미션은 MariaDB 컨테이너와 앱 컨테이너를 함께 띄웁니다.
+
+- `mission-13-todo-jpa`
+- `mission-17-board-pagination`
+- `mission-18-order-domain`
+- `mission-19-inventory-transaction`
+- `mission-20-course-enrollment`
+
+예시는 `mission-13-todo-jpa` 기준입니다.
 
 ```bash
 cd missions/mission-13-todo-jpa/starter
@@ -58,6 +66,7 @@ cd missions/mission-13-todo-jpa/starter
 - MariaDB 컨테이너와 앱 컨테이너가 같이 올라갑니다.
 - `3306`이 이미 사용 중이면 스크립트가 자동으로 다른 포트를 선택합니다.
 - `.env` 또는 `.env.example`로 DB 설정을 조정할 수 있습니다.
+- compose project 이름도 작업 경로 기준으로 자동 분리해서, 여러 미션을 동시에 검증할 때 충돌을 줄입니다.
 
 ## 자주 막히는 문제
 

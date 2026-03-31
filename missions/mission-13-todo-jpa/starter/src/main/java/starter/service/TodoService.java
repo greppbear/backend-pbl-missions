@@ -1,19 +1,15 @@
 package starter.service;
 
-import starter.dto.common.ErrorResponse;
 import starter.dto.todo.CreateTodoRequest;
-import starter.dto.todo.TodoResponse;
-import starter.model.Todo;
+import starter.exception.ApiException;
 import starter.repository.TodoRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
-import java.time.Instant;
-import java.util.List;
-
 @Service
 public class TodoService {
+    @SuppressWarnings("unused")
     private final TodoRepository todoRepository;
 
     public TodoService(TodoRepository todoRepository) {
@@ -21,52 +17,22 @@ public class TodoService {
     }
 
     public ResponseEntity<?> create(CreateTodoRequest request) {
-        if (request == null || request.title() == null || request.title().isBlank()) {
-            return badRequest("title must not be blank");
-        }
-        String title = request.title().trim();
-        if (title.length() > 100) {
-            return badRequest("title length must be 1..100");
-        }
-        Todo saved = todoRepository.save(title);
-        return ResponseEntity.status(HttpStatus.CREATED).body(TodoResponse.from(saved));
+        throw notImplemented("TODO: create TODO를 JPA 엔티티로 저장하고 201 응답을 반환하세요.");
     }
 
     public ResponseEntity<?> get(Long id) {
-        Todo todo = todoRepository.findById(id);
-        if (todo == null) {
-            return notFound("todo not found");
-        }
-        return ResponseEntity.ok(TodoResponse.from(todo));
+        throw notImplemented("TODO: ID로 TODO를 조회하고 없으면 404를 반환하세요.");
     }
 
     public ResponseEntity<?> list() {
-        List<TodoResponse> result = todoRepository.findAll().stream().map(TodoResponse::from).toList();
-        return ResponseEntity.ok(result);
+        throw notImplemented("TODO: 저장 순서 기준으로 TODO 목록을 조회하세요.");
     }
 
     public ResponseEntity<?> complete(Long id) {
-        TodoRepository.CompleteResult result = todoRepository.complete(id);
-        if (result.status() == TodoRepository.CompleteStatus.NOT_FOUND) {
-            return notFound("todo not found");
-        }
-        if (result.status() == TodoRepository.CompleteStatus.ALREADY_COMPLETED) {
-            return conflict("already completed");
-        }
-        return ResponseEntity.ok(TodoResponse.from(result.todo()));
+        throw notImplemented("TODO: 완료 처리 후 상태를 DB에 반영하고 재완료는 409를 반환하세요.");
     }
 
-    private ResponseEntity<ErrorResponse> badRequest(String message) {
-        return ResponseEntity.badRequest().body(new ErrorResponse("BAD_REQUEST", message, Instant.now()));
-    }
-
-    private ResponseEntity<ErrorResponse> notFound(String message) {
-        return ResponseEntity.status(HttpStatus.NOT_FOUND)
-                .body(new ErrorResponse("NOT_FOUND", message, Instant.now()));
-    }
-
-    private ResponseEntity<ErrorResponse> conflict(String message) {
-        return ResponseEntity.status(HttpStatus.CONFLICT)
-                .body(new ErrorResponse("CONFLICT", message, Instant.now()));
+    private ApiException notImplemented(String message) {
+        return new ApiException(HttpStatus.NOT_IMPLEMENTED, "NOT_IMPLEMENTED", message);
     }
 }

@@ -1,3 +1,4 @@
 missions/*/starter/.gradle/
 missions/*/starter/build/
 missions/*/starter/out/
+.env

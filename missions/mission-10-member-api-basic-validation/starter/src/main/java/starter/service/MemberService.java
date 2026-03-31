@@ -3,9 +3,7 @@ package starter.service;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-import starter.dto.member.MemberResponse;
 import starter.dto.member.SignupRequest;
-import starter.model.Member;
 import starter.repository.MemberRepository;
 
 import java.util.Map;
@@ -19,11 +17,7 @@ public class MemberService {
     }
 
     public ResponseEntity<?> signup(SignupRequest request) {
-        if (memberRepository.existsByEmail(request.email().trim())) {
-            return ResponseEntity.status(HttpStatus.CONFLICT)
-                    .body(Map.of("code", "DUPLICATE_EMAIL", "message", "email already exists"));
-        }
-        Member saved = memberRepository.save(request.name().trim(), request.email().trim(), request.age());
-        return ResponseEntity.status(HttpStatus.CREATED).body(MemberResponse.from(saved));
+        return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)
+                .body(Map.of("code", "NOT_IMPLEMENTED", "message", "TODO: 기본 검증과 회원가입 저장을 구현하세요."));
     }
 }
