@@ -30,7 +30,7 @@ public class TodoRepository {
 
     public Todo markCompleted(Long id) {
         Todo todo = store.get(id);
-        Todo updated = new Todo(todo.id(), todo.title(), true, todo.createdAt());
+        Todo updated = new Todo(todo.getId(), todo.getTitle(), true, todo.getCreatedAt());
         store.put(id, updated);
         return updated;
     }

@@ -1,11 +1,9 @@
 package starter.exception;
 
-import lombok.experimental.Accessors;
 import lombok.Getter;
 import org.springframework.http.HttpStatus;
 
 @Getter
-@Accessors(fluent = true)
 public class ApiException extends RuntimeException {
     private final HttpStatus status;
     private final String code;

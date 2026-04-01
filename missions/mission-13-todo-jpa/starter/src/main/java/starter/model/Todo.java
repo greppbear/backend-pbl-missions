@@ -1,6 +1,5 @@
 package starter.model;
 
-import lombok.experimental.Accessors;
 import lombok.NoArgsConstructor;
 import lombok.Getter;
 import lombok.AccessLevel;
@@ -16,7 +15,6 @@ import java.time.Instant;
 @Entity
 @Table(name = "todos")
 @Getter
-@Accessors(fluent = true)
 @NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Todo {
     @Id
