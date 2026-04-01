@@ -1,5 +1,9 @@
 package starter.model;
 
+import lombok.experimental.Accessors;
+import lombok.NoArgsConstructor;
+import lombok.Getter;
+import lombok.AccessLevel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
@@ -7,11 +11,13 @@ import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.PrePersist;
 import jakarta.persistence.Table;
-
 import java.time.Instant;
 
 @Entity
 @Table(name = "todos")
+@Getter
+@Accessors(fluent = true)
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class Todo {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -25,9 +31,6 @@ public class Todo {
 
     @Column(nullable = false, updatable = false)
     private Instant createdAt;
-
-    protected Todo() {
-    }
 
     public Todo(String title) {
         this.title = title;
@@ -43,21 +46,5 @@ public class Todo {
 
     public void markCompleted() {
         this.completed = true;
-    }
-
-    public Long id() {
-        return id;
-    }
-
-    public String title() {
-        return title;
-    }
-
-    public boolean completed() {
-        return completed;
-    }
-
-    public Instant createdAt() {
-        return createdAt;
     }
 }

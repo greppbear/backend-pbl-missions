@@ -2,7 +2,6 @@ package starter.repository;
 
 import org.springframework.stereotype.Repository;
 import starter.model.Promotion;
-
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicLong;

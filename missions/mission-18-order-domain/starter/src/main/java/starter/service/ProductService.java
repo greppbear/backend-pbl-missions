@@ -1,22 +1,19 @@
 package starter.service;
 
+import lombok.RequiredArgsConstructor;
 import starter.dto.product.CreateProductRequest;
 import starter.repository.ProductRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
 import java.time.Instant;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class ProductService {
     @SuppressWarnings("unused")
     private final ProductRepository productRepository;
-
-    public ProductService(ProductRepository productRepository) {
-        this.productRepository = productRepository;
-    }
 
     public ResponseEntity<?> createProduct(CreateProductRequest request) {
         return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body(Map.of(

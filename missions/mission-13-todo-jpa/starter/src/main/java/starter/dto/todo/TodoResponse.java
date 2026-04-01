@@ -1,7 +1,6 @@
 package starter.dto.todo;
 
 import starter.model.Todo;
-
 import java.time.Instant;
 
 public record TodoResponse(Long id, String title, boolean completed, Instant createdAt) {

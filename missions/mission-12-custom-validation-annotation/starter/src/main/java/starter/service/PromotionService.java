@@ -1,20 +1,17 @@
 package starter.service;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import starter.dto.promotion.CreatePromotionRequest;
 import starter.repository.PromotionRepository;
-
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class PromotionService {
     private final PromotionRepository promotionRepository;
-
-    public PromotionService(PromotionRepository promotionRepository) {
-        this.promotionRepository = promotionRepository;
-    }
 
     public ResponseEntity<?> create(CreatePromotionRequest request) {
         return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)

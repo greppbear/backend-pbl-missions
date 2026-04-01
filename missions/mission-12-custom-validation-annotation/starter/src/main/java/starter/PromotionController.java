@@ -1,5 +1,6 @@
 package starter;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -10,12 +11,9 @@ import starter.service.PromotionService;
 
 @RestController
 @RequestMapping("/promotions")
+@RequiredArgsConstructor
 public class PromotionController {
     private final PromotionService promotionService;
-
-    public PromotionController(PromotionService promotionService) {
-        this.promotionService = promotionService;
-    }
 
     @PostMapping
     public ResponseEntity<?> create(@RequestBody CreatePromotionRequest request) {

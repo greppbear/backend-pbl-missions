@@ -1,5 +1,6 @@
 package starter.service;
 
+import lombok.RequiredArgsConstructor;
 import starter.dto.common.ErrorResponse;
 import starter.dto.post.CreatePostRequest;
 import starter.dto.post.UpdatePostRequest;
@@ -7,17 +8,13 @@ import starter.repository.PostRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
 import java.time.Instant;
 
 @Service
+@RequiredArgsConstructor
 public class PostService {
     @SuppressWarnings("unused")
     private final PostRepository postRepository;
-
-    public PostService(PostRepository postRepository) {
-        this.postRepository = postRepository;
-    }
 
     public ResponseEntity<?> create(CreatePostRequest request) {
         return notImplemented("TODO: 게시글 생성과 201 응답을 구현하세요.");

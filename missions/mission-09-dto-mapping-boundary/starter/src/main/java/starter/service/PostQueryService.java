@@ -1,20 +1,17 @@
 package starter.service;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import starter.dto.post.ErrorResponse;
 import starter.repository.PostRepository;
-
 import java.time.Instant;
 
 @Service
+@RequiredArgsConstructor
 public class PostQueryService {
     private final PostRepository postRepository;
-
-    public PostQueryService(PostRepository postRepository) {
-        this.postRepository = postRepository;
-    }
 
     public ResponseEntity<?> list() {
         return notImplemented("TODO: 목록 조회 시 DTO 경계를 지키도록 구현하세요.");

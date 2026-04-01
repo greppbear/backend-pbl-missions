@@ -1,5 +1,6 @@
 package starter;
 
+import lombok.RequiredArgsConstructor;
 import starter.dto.course.CreateCourseRequest;
 import starter.service.CourseService;
 import org.springframework.http.ResponseEntity;
@@ -7,12 +8,9 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/courses")
+@RequiredArgsConstructor
 public class CourseController {
     private final CourseService courseService;
-
-    public CourseController(CourseService courseService) {
-        this.courseService = courseService;
-    }
 
     @PostMapping
     public ResponseEntity<?> createCourse(@RequestBody(required = false) CreateCourseRequest request) {

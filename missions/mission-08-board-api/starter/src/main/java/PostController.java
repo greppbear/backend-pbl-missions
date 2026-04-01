@@ -1,5 +1,6 @@
 package starter;
 
+import lombok.RequiredArgsConstructor;
 import starter.dto.post.CreatePostRequest;
 import starter.dto.post.UpdatePostRequest;
 import starter.service.PostService;
@@ -8,12 +9,9 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/posts")
+@RequiredArgsConstructor
 public class PostController {
     private final PostService postService;
-
-    public PostController(PostService postService) {
-        this.postService = postService;
-    }
 
     @PostMapping
     public ResponseEntity<?> create(@RequestBody(required = false) CreatePostRequest request) {

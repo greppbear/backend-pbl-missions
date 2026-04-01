@@ -7,7 +7,6 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import starter.dto.auth.LoginResponse;
 import starter.dto.member.SignupRequest;
-
 import java.util.Map;
 
 @RestController

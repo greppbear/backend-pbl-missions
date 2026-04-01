@@ -2,7 +2,6 @@ package starter.repository;
 
 import starter.model.AuditLog;
 import org.springframework.stereotype.Repository;
-
 import java.time.Instant;
 import java.util.List;
 import java.util.concurrent.CopyOnWriteArrayList;

@@ -1,7 +1,6 @@
 package starter.dto.post;
 
 import starter.model.Post;
-
 import java.time.Instant;
 
 public record PostApiView(

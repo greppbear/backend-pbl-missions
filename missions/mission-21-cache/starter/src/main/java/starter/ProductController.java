@@ -1,5 +1,6 @@
 package starter;
 
+import lombok.RequiredArgsConstructor;
 import starter.dto.product.CreateProductRequest;
 import starter.dto.product.UpdateProductRequest;
 import starter.service.ProductService;
@@ -8,12 +9,9 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/products")
+@RequiredArgsConstructor
 public class ProductController {
     private final ProductService productService;
-
-    public ProductController(ProductService productService) {
-        this.productService = productService;
-    }
 
     @PostMapping
     public ResponseEntity<?> createProduct(@RequestBody(required = false) CreateProductRequest request) {

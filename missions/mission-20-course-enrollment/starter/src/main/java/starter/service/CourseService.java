@@ -1,22 +1,19 @@
 package starter.service;
 
+import lombok.RequiredArgsConstructor;
 import starter.dto.course.CreateCourseRequest;
 import starter.dto.enrollment.EnrollRequest;
 import starter.repository.CourseRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class CourseService {
     @SuppressWarnings("unused")
     private final CourseRepository courseRepository;
-
-    public CourseService(CourseRepository courseRepository) {
-        this.courseRepository = courseRepository;
-    }
 
     public ResponseEntity<?> createCourse(CreateCourseRequest request) {
         if (request == null || request.name() == null || request.name().isBlank() || request.capacity() < 1) {

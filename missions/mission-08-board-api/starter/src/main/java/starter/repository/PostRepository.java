@@ -2,7 +2,6 @@ package starter.repository;
 
 import starter.model.Post;
 import org.springframework.stereotype.Repository;
-
 import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;

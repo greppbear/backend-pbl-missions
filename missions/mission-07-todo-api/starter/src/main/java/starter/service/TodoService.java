@@ -1,22 +1,19 @@
 package starter.service;
 
+import lombok.RequiredArgsConstructor;
 import starter.dto.common.ErrorResponse;
 import starter.dto.todo.CreateTodoRequest;
 import starter.repository.TodoRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
 import java.time.Instant;
 
 @Service
+@RequiredArgsConstructor
 public class TodoService {
     @SuppressWarnings("unused")
     private final TodoRepository todoRepository;
-
-    public TodoService(TodoRepository todoRepository) {
-        this.todoRepository = todoRepository;
-    }
 
     public ResponseEntity<?> create(CreateTodoRequest request) {
         return notImplemented("TODO: 생성 요청을 처리하고 201 응답을 반환하세요.");

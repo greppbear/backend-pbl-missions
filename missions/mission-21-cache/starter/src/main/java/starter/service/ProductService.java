@@ -1,5 +1,6 @@
 package starter.service;
 
+import lombok.RequiredArgsConstructor;
 import starter.dto.product.CreateProductRequest;
 import starter.dto.product.UpdateProductRequest;
 import starter.model.Product;
@@ -7,16 +8,12 @@ import starter.repository.ProductRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class ProductService {
     private final ProductRepository productRepository;
-
-    public ProductService(ProductRepository productRepository) {
-        this.productRepository = productRepository;
-    }
 
     public ResponseEntity<?> createProduct(CreateProductRequest request) {
         return notImplemented("TODO: 상품 생성과 캐시 흐름을 함께 구현하세요.");

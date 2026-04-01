@@ -1,5 +1,6 @@
 package starter.service;
 
+import lombok.RequiredArgsConstructor;
 import starter.dto.todo.CreateTodoRequest;
 import starter.exception.ApiException;
 import starter.repository.TodoRepository;
@@ -8,13 +9,10 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 @Service
+@RequiredArgsConstructor
 public class TodoService {
     @SuppressWarnings("unused")
     private final TodoRepository todoRepository;
-
-    public TodoService(TodoRepository todoRepository) {
-        this.todoRepository = todoRepository;
-    }
 
     public ResponseEntity<?> create(CreateTodoRequest request) {
         throw notImplemented("TODO: create TODO를 JPA 엔티티로 저장하고 201 응답을 반환하세요.");

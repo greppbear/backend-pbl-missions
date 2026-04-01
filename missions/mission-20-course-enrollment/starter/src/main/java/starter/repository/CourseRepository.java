@@ -2,7 +2,6 @@ package starter.repository;
 
 import starter.model.Course;
 import org.springframework.stereotype.Repository;
-
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.Map;

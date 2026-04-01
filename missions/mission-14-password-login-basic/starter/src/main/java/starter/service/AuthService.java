@@ -1,21 +1,18 @@
 package starter.service;
 
+import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import starter.dto.auth.LoginRequest;
 import starter.dto.auth.SignupRequest;
 import starter.repository.AppUserRepository;
-
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class AuthService {
     private final AppUserRepository appUserRepository;
-
-    public AuthService(AppUserRepository appUserRepository) {
-        this.appUserRepository = appUserRepository;
-    }
 
     public ResponseEntity<?> signup(SignupRequest request) {
         return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED)

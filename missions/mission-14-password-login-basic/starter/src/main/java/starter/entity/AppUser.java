@@ -1,9 +1,14 @@
 package starter.entity;
 
+import lombok.NoArgsConstructor;
+import lombok.Getter;
+import lombok.AccessLevel;
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "app_users")
+@Getter
+@NoArgsConstructor(access = AccessLevel.PROTECTED)
 public class AppUser {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -15,23 +20,8 @@ public class AppUser {
     @Column(nullable = false)
     private String password;
 
-    protected AppUser() {
-    }
-
     public AppUser(String email, String password) {
         this.email = email;
         this.password = password;
-    }
-
-    public Long getId() {
-        return id;
-    }
-
-    public String getEmail() {
-        return email;
-    }
-
-    public String getPassword() {
-        return password;
     }
 }

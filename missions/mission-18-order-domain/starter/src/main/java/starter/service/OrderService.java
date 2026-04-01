@@ -1,26 +1,22 @@
 package starter.service;
 
+import lombok.RequiredArgsConstructor;
 import starter.dto.order.CreateOrderRequest;
 import starter.repository.OrderRepository;
 import starter.repository.ProductRepository;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
-
 import java.time.Instant;
 import java.util.Map;
 
 @Service
+@RequiredArgsConstructor
 public class OrderService {
     @SuppressWarnings("unused")
     private final OrderRepository orderRepository;
     @SuppressWarnings("unused")
     private final ProductRepository productRepository;
-
-    public OrderService(OrderRepository orderRepository, ProductRepository productRepository) {
-        this.orderRepository = orderRepository;
-        this.productRepository = productRepository;
-    }
 
     public ResponseEntity<?> createOrder(CreateOrderRequest request) {
         return ResponseEntity.status(HttpStatus.NOT_IMPLEMENTED).body(Map.of(

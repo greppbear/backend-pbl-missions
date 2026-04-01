@@ -1,5 +1,6 @@
 package starter;
 
+import lombok.RequiredArgsConstructor;
 import starter.dto.auth.LoginRequest;
 import starter.dto.auth.SignupRequest;
 import starter.service.AuthService;
@@ -8,12 +9,9 @@ import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/auth")
+@RequiredArgsConstructor
 public class AuthController {
     private final AuthService authService;
-
-    public AuthController(AuthService authService) {
-        this.authService = authService;
-    }
 
     @PostMapping("/signup")
     public ResponseEntity<?> signup(@RequestBody(required = false) SignupRequest request) {

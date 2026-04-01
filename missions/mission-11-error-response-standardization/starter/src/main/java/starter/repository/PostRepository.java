@@ -2,7 +2,6 @@ package starter.repository;
 
 import org.springframework.stereotype.Repository;
 import starter.model.Post;
-
 import java.util.Map;
 
 @Repository
