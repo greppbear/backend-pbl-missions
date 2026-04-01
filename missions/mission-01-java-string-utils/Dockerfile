@@ -1,4 +1,4 @@
-FROM gradle:8.10.2-jdk21
+FROM gradle:9.4.0-jdk25
 
 WORKDIR /workspace
 

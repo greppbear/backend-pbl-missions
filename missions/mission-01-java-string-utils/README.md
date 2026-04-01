@@ -21,7 +21,7 @@ Spring 없이 순수 Java만 사용하며, 요구사항 기반으로 메서드 �
 
 ## 실행 환경
 
-이 미션은 로컬 실행과 채점 모두 Docker 기반 Java 21 / Gradle 8.10.2 환경에서 진행합니다.
+이 미션은 로컬 실행과 채점 모두 Docker 기반 Java 25 / Gradle 9.4.0 환경에서 진행합니다.
 실행은 `Dockerfile`과 `run-in-docker.sh`를 기준으로 맞추며, 세부 사용법은 `starter/README.md`를 참고하세요.
 
 추가 규칙:

@@ -3,7 +3,7 @@
 이 문서는 `backend-pbl-missions`를 Docker 기반으로 실행하는 방법을 정리합니다.
 
 핵심 원칙:
-- 학생 로컬 실행과 채점 환경을 최대한 비슷하게 맞춥니다.
+- 로컬 실행과 채점 환경을 최대한 비슷하게 맞춥니다.
 - 대부분의 미션은 `starter/` 디렉토리에서 `../run-in-docker.sh`로 시작합니다.
 - Java 버전은 `21`, Gradle 버전은 `8.10.2`를 기준으로 통일합니다.
 
@@ -87,16 +87,14 @@ cd missions/mission-13-todo-jpa/starter
 - `run-in-docker.sh`가 자동으로 다른 포트를 선택하는지 확인
 - 필요하면 미션의 `.env`에서 `DB_PORT`를 직접 지정
 
-### 컨테이너 이름/미션 번호 혼란
+### 컨테이너 이름/미션 디렉토리 혼란
 
-현재 기본 트랙은 미션 번호를 다시 배치했기 때문에,
-JPA/인증 미션은 기존 17개 체계와 다른 디렉토리 번호를 사용합니다.
+현재 트랙은 학습 흐름에 맞춰 미션 순서를 다시 정리했습니다.
+그래서 JPA/인증 미션은 예전 번호와 다르게 보일 수 있습니다.
 
 예:
-- 기존 `mission-10-todo-jpa` -> 현재 `mission-13-todo-jpa`
-- 기존 `mission-13-auth-jwt` -> 현재 `mission-15-auth-jwt`
-
-번호 매핑은 `MISSION_NUMBER_MAP.md`를 참고하세요.
+- `mission-13-todo-jpa`
+- `mission-15-auth-jwt`
 
 ## 권장 실습 습관
 

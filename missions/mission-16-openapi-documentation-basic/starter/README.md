@@ -2,6 +2,10 @@
 
 OpenAPI 문서화 기초 미션 시작 템플릿입니다.
 
+실행 환경:
+- (컨테이너 내부) Java 25 / Gradle 9.4.x
+- Spring Boot 4.x
+
 현재 starter는 `/v3/api-docs`가 노출되는 최소 골격만 제공합니다.
 아래 항목은 직접 채워 넣어야 합니다.
 

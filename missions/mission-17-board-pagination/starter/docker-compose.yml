@@ -22,7 +22,7 @@ services:
       - mission-17-board-pagination-db-data:/var/lib/mysql
 
   app:
-    image: gradle:8.10.2-jdk21
+    image: gradle:9.4.0-jdk25
     working_dir: /workspace
     depends_on:
       db:

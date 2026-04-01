@@ -6,7 +6,7 @@
 ## 실행 환경
 
 - Docker + Docker Compose
-- (컨테이너 내부) Java 21 / Gradle 8.10.2
+- (컨테이너 내부) Java 25 / Gradle 9.4.0
 - DB: MariaDB 11.4.5
 
 ## 권장 실행
