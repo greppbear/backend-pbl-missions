@@ -29,7 +29,7 @@ jobs:
             const currentRepo = `${context.repo.owner}/${context.repo.repo}`;
             const sourceRepo = '${{ vars.SOURCE_REPO_FULL_NAME }}';
             if (sourceRepo && currentRepo.toLowerCase() === sourceRepo.toLowerCase()) {
-              core.setFailed(`This workflow is blocked on source repository: ${currentRepo}. Run grading from student repositories only.`);
+              core.setFailed(`This workflow is blocked on source repository: ${currentRepo}. Run grading from student assignment repositories only.`);
               return;
             }
 

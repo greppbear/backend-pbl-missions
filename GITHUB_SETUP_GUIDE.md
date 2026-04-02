@@ -1,28 +1,27 @@
 # GitHub Setup Guide
 
-이 문서는 이 저장소를 fork한 뒤, 내 저장소에서 채점이 정상적으로 돌도록 처음 한 번만 해 두면 되는 GitHub 설정을 정리합니다.
+이 문서는 GitHub Classroom에서 assignment repository를 받은 뒤, 내 저장소에서 채점이 정상적으로 돌도록 처음 한 번만 해 두면 되는 GitHub 설정을 정리합니다.
 
 ## 먼저 알아두기
 
-이 트랙은 **fork한 저장소 안에서 작업하고 PR을 열어야** 채점이 동작합니다.
+이 트랙은 보통 아래 흐름으로 진행합니다.
 
-즉, 아래 흐름으로 진행하면 됩니다.
-
-1. 이 저장소를 fork합니다.
-2. fork한 저장소에서 브랜치를 만듭니다.
-3. 미션을 풉니다.
-4. **내 저장소의 `main` 브랜치로 PR**을 엽니다.
+1. 강사님께서 공유하신 GitHub Classroom 링크를 엽니다.
+2. assignment를 수락합니다.
+3. `devcos-pbl` 조직 안에 생성된 **내 assignment repository**로 이동합니다.
+4. 그 repository 안에서 브랜치를 만들고 작업합니다.
+5. **내 assignment repository의 `main` 브랜치로 PR**을 엽니다.
 
 주의:
-- 원본 저장소로 바로 PR을 보내는 흐름은 이 가이드 기준이 아닙니다.
-- fork한 저장소 안에서 만든 브랜치 PR만 채점 대상으로 봅니다.
+- 이 가이드는 GitHub Classroom으로 받은 assignment repository를 기준으로 안내합니다.
+- 원본 starter 저장소가 아니라 **내 assignment repository 안에서 작업하고 PR을 열어야** 채점이 동작합니다.
 
 ## 1. GitHub Actions 사용 허용
 
-fork한 저장소의 `Actions` 탭으로 들어가서 workflow 사용을 허용합니다.
+assignment repository의 `Actions` 탭으로 들어가서 workflow 사용을 허용합니다.
 
 확인할 것:
-- 저장소에서 Actions가 비활성화되어 있지 않은지
+- repository에서 Actions가 비활성화되어 있지 않은지
 - workflow 실행이 차단되어 있지 않은지
 
 ## 2. Repository Secret 추가
@@ -35,7 +34,7 @@ fork한 저장소의 `Actions` 탭으로 들어가서 workflow 사용을 허용�
 
 설명:
 - 채점 저장소로 `repository_dispatch`를 보내는 데 사용하는 토큰입니다.
-- secret **이름**은 위와 같아야 하고, 실제 **값**은 운영자나 강사에게 받은 값을 넣으면 됩니다.
+- secret **이름**은 위와 같아야 하고, 실제 **값**은 운영자분이나 강사님께 안내받은 값을 넣으면 됩니다.
 
 ## 3. Repository Variables 추가
 
@@ -50,20 +49,21 @@ fork한 저장소의 `Actions` 탭으로 들어가서 workflow 사용을 허용�
 예시 형식:
 
 ```text
-GRADING_REPO_FULL_NAME=<org>/pbl-grading-system
-SOURCE_REPO_FULL_NAME=<org>/backend-pbl-missions
-ALLOWED_STUDENT_OWNER_REGEX=^<org-or-user>$
+GRADING_REPO_FULL_NAME=devcos-pbl/pbl-grading-system
+SOURCE_REPO_FULL_NAME=devcos-pbl/backend-pbl-missions
+ALLOWED_STUDENT_OWNER_REGEX=^devcos-pbl$
 ```
 
 설명:
 - `GRADING_REPO_FULL_NAME`
   - 채점이 실행되는 저장소 이름입니다.
 - `SOURCE_REPO_FULL_NAME`
-  - 이 기본 미션 저장소의 원본 이름입니다.
+  - starter source/template로 사용하는 원본 미션 저장소 이름입니다.
 - `ALLOWED_STUDENT_OWNER_REGEX`
-  - 채점 대상으로 허용할 저장소 owner 범위입니다.
+  - 채점 대상으로 허용할 repository owner 범위입니다.
+  - GitHub Classroom으로 생성된 assignment repository를 `devcos-pbl` 안에서 운영한다면 보통 `^devcos-pbl$` 형태가 됩니다.
 
-값은 운영자가 안내한 값을 그대로 넣는 게 가장 안전합니다.
+값은 운영자분께서 안내하신 값을 그대로 넣는 게 가장 안전합니다.
 
 ## 4. workflow 파일은 그대로 둡니다
 
@@ -79,10 +79,10 @@ ALLOWED_STUDENT_OWNER_REGEX=^<org-or-user>$
 
 설정이 끝났다면 아래 순서로 작업합니다.
 
-1. fork한 저장소에서 새 브랜치를 만듭니다.
+1. assignment repository에서 새 브랜치를 만듭니다.
 2. 해당 미션의 `starter/`에서 작업합니다.
-3. 커밋 후 내 저장소로 push합니다.
-4. **내 저장소의 `main` 브랜치로 PR**을 엽니다.
+3. 커밋 후 내 repository로 push합니다.
+4. **내 assignment repository의 `main` 브랜치로 PR**을 엽니다.
 5. PR이 열리면 changed mission 기준으로 채점이 실행됩니다.
 
 ## 6. 채점 결과는 어디서 보나
@@ -101,7 +101,7 @@ ALLOWED_STUDENT_OWNER_REGEX=^<org-or-user>$
 
 확인할 것:
 - Actions 사용을 허용했는지
-- PR을 **내 fork 저장소 안에서** 열었는지
+- PR을 **내 assignment repository 안에서** 열었는지
 
 ### 채점이 시작되지 않을 때
 
@@ -114,7 +114,7 @@ ALLOWED_STUDENT_OWNER_REGEX=^<org-or-user>$
 
 확인할 것:
 - 변경한 파일이 `missions/<mission-slug>/` 아래에 들어 있는지
-- PR이 내 저장소의 `main`으로 열렸는지
+- PR이 내 assignment repository의 `main`으로 열렸는지
 
 ## 마지막 체크
 
@@ -125,4 +125,4 @@ ALLOWED_STUDENT_OWNER_REGEX=^<org-or-user>$
 - [ ] `GRADING_REPO_FULL_NAME` 추가
 - [ ] `SOURCE_REPO_FULL_NAME` 추가
 - [ ] `ALLOWED_STUDENT_OWNER_REGEX` 추가
-- [ ] fork한 저장소 안에서 브랜치 PR 생성
+- [ ] assignment repository 안에서 브랜치 PR 생성

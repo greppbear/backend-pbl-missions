@@ -10,7 +10,7 @@
 1. `README.md`
    - 트랙 전체 흐름과 시작 순서를 확인합니다.
 2. `GITHUB_SETUP_GUIDE.md`
-   - fork한 저장소에서 채점이 동작하도록 GitHub 설정을 먼저 마칩니다.
+   - assignment repository에서 채점이 동작하도록 GitHub 설정을 먼저 마칩니다.
 3. `DOCKER_GUIDE.md`
    - 로컬 실행 방법과 공통 Docker 환경을 확인합니다.
 4. 각 미션의 `README.md`
@@ -19,6 +19,18 @@
    - 문제 상황, 구현 요구사항, 테스트 관점을 순서대로 읽습니다.
 6. 각 미션의 `starter/README.md`, `starter/CHECKLIST.md`
    - 실행 명령과 제출 전에 확인할 항목을 살펴봅니다.
+
+## 과제는 어떻게 받나
+
+이 트랙은 보통 GitHub Classroom에서 assignment repository를 받은 뒤 진행합니다.
+
+기본 흐름:
+
+1. 강사님께서 공유하신 assignment 링크를 엽니다.
+2. assignment를 수락합니다.
+3. `devcos-pbl` 안에 생성된 내 assignment repository로 이동합니다.
+4. 그 repository에서 브랜치를 만들고 구현합니다.
+5. 내 assignment repository의 `main` 브랜치로 PR을 열어 채점을 확인합니다.
 
 ## 트랙 구성
 
@@ -117,7 +129,7 @@ cd missions/mission-13-todo-jpa/starter
 - `DOCKER_GUIDE.md`
   - 공통 Docker 실행 방법을 정리한 문서입니다.
 - `GITHUB_SETUP_GUIDE.md`
-  - fork한 저장소에서 Actions와 채점 연동을 준비하는 문서입니다.
+  - assignment repository에서 Actions와 채점 연동을 준비하는 문서입니다.
 - 각 미션의 `README.md`
   - 미션별 목표와 실행 순서를 확인할 수 있습니다.
 - 각 미션의 `PROBLEM.md`, `REQUIREMENTS.md`, `TEST_SPEC.md`
