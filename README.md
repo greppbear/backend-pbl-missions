@@ -20,7 +20,7 @@
 6. 각 미션의 `starter/README.md`, `starter/CHECKLIST.md`
    - 실행 명령과 제출 전에 확인할 항목을 살펴봅니다.
 
-## 과제는 어떻게 받나
+## 과제는 어떻게 받나요
 
 이 트랙은 보통 GitHub Classroom에서 assignment repository를 받은 뒤 진행합니다.
 
@@ -28,9 +28,9 @@
 
 1. 강사님께서 공유하신 assignment 링크를 엽니다.
 2. assignment를 수락합니다.
-3. `devcos-pbl` 안에 생성된 내 assignment repository로 이동합니다.
-4. 그 repository에서 브랜치를 만들고 구현합니다.
-5. 내 assignment repository의 `main` 브랜치로 PR을 열어 채점을 확인합니다.
+3. `devcos-pbl` 안에 생성된 본인의 assignment repository로 이동합니다.
+4. 해당 repository에서 브랜치를 만들고 구현합니다.
+5. 본인의 assignment repository의 `main` 브랜치로 PR을 열어 채점을 확인합니다.
 
 ## 트랙 구성
 

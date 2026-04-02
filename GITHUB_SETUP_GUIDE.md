@@ -1,6 +1,6 @@
 # GitHub Setup Guide
 
-이 문서는 GitHub Classroom에서 assignment repository를 받은 뒤, 내 저장소에서 채점이 정상적으로 돌도록 처음 한 번만 해 두면 되는 GitHub 설정을 정리합니다.
+이 문서는 GitHub Classroom에서 assignment repository를 받은 뒤, 본인의 저장소에서 채점이 정상적으로 동작하도록 처음 한 번만 해 두시면 되는 GitHub 설정을 정리합니다.
 
 ## 먼저 알아두기
 
@@ -8,13 +8,13 @@
 
 1. 강사님께서 공유하신 GitHub Classroom 링크를 엽니다.
 2. assignment를 수락합니다.
-3. `devcos-pbl` 조직 안에 생성된 **내 assignment repository**로 이동합니다.
-4. 그 repository 안에서 브랜치를 만들고 작업합니다.
-5. **내 assignment repository의 `main` 브랜치로 PR**을 엽니다.
+3. `devcos-pbl` 조직 안에 생성된 **본인의 assignment repository**로 이동합니다.
+4. 해당 repository 안에서 브랜치를 만들고 작업합니다.
+5. **본인의 assignment repository의 `main` 브랜치로 PR**을 엽니다.
 
 주의:
 - 이 가이드는 GitHub Classroom으로 받은 assignment repository를 기준으로 안내합니다.
-- 원본 starter 저장소가 아니라 **내 assignment repository 안에서 작업하고 PR을 열어야** 채점이 동작합니다.
+- 원본 starter 저장소가 아니라 **본인의 assignment repository 안에서 작업하고 PR을 열어야** 채점이 동작합니다.
 
 ## 1. GitHub Actions 사용 허용
 
@@ -81,11 +81,11 @@ ALLOWED_STUDENT_OWNER_REGEX=^devcos-pbl$
 
 1. assignment repository에서 새 브랜치를 만듭니다.
 2. 해당 미션의 `starter/`에서 작업합니다.
-3. 커밋 후 내 repository로 push합니다.
-4. **내 assignment repository의 `main` 브랜치로 PR**을 엽니다.
+3. 커밋 후 본인의 repository로 push합니다.
+4. **본인의 assignment repository의 `main` 브랜치로 PR**을 엽니다.
 5. PR이 열리면 changed mission 기준으로 채점이 실행됩니다.
 
-## 6. 채점 결과는 어디서 보나
+## 6. 채점 결과는 어디서 확인하나요
 
 채점이 시작되면 아래 위치에서 결과를 확인할 수 있습니다.
 
@@ -101,7 +101,7 @@ ALLOWED_STUDENT_OWNER_REGEX=^devcos-pbl$
 
 확인할 것:
 - Actions 사용을 허용했는지
-- PR을 **내 assignment repository 안에서** 열었는지
+- PR을 **본인의 assignment repository 안에서** 열었는지
 
 ### 채점이 시작되지 않을 때
 
@@ -110,11 +110,11 @@ ALLOWED_STUDENT_OWNER_REGEX=^devcos-pbl$
 - variable 이름이 정확한지
 - 값에 오타가 없는지
 
-### PR은 열었는데 결과가 안 보일 때
+### PR은 열었는데 결과가 보이지 않을 때
 
 확인할 것:
 - 변경한 파일이 `missions/<mission-slug>/` 아래에 들어 있는지
-- PR이 내 assignment repository의 `main`으로 열렸는지
+- PR이 본인의 assignment repository의 `main`으로 열렸는지
 
 ## 마지막 체크
 
