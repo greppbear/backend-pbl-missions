@@ -95,10 +95,12 @@ jobs:
                   mission_slug: mission.slug,
                   mission_title: mission.title,
                   student_repository: pr.head.repo.full_name,
+                  student_login: pr.user.login,
                   student_ref: pr.head.sha,
                   student_project_dir: `missions/${mission.slug}/starter`,
                   comment_repository: currentRepo,
-                  pr_number: pr.number
+                  pr_number: pr.number,
+                  pr_url: pr.html_url
                 }
               });
 
